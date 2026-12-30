@@ -952,6 +952,20 @@ main {
   color: var(--muted);
 }
 
+.deck-propose {
+  display: none;
+}
+
+.deck-bottom .btn-primary,
+.slide-actions .btn-primary {
+  background: var(--nom, var(--red));
+}
+
+.deck-bottom .btn-primary:hover:not(:disabled),
+.slide-actions .btn-primary:hover:not(:disabled) {
+  filter: brightness(0.86);
+}
+
 .deck-bottom {
   display: flex;
   align-items: center;
@@ -1437,18 +1451,16 @@ main {
     font-size: 12px;
   }
 
-  .slide-head .propose-btn {
-    height: 32px;
-    padding: 0 10px;
-    font-size: 12px;
-    margin-top: 2px;
+  .slide-head .propose-btn,
+  .slide-add {
+    display: none;
   }
 
   .slide-row {
     flex-direction: column;
     overflow-x: hidden;
     overflow-y: auto;
-    max-height: 46vh;
+    max-height: 38vh;
     gap: 8px;
     padding: 0 2px 6px;
     scroll-snap-type: none;
@@ -1527,7 +1539,22 @@ main {
   }
 
   .deck-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
     padding-top: 10px;
+  }
+
+  .deck-propose {
+    display: inline-flex;
+    align-self: flex-end;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .deck-bottom .deck-vote {
+    justify-content: space-between;
   }
 
   .deck-bottom .btn {

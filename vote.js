@@ -527,6 +527,10 @@ if (deck) {
   document.querySelectorAll('[data-act="add"]').forEach((btn) => {
     btn.addEventListener("click", () => openModal(btn.dataset.nom));
   });
+  const deckPropose = document.getElementById("deckPropose");
+  if (deckPropose) {
+    deckPropose.addEventListener("click", () => openModal(order[current]));
+  }
   modal.addEventListener("click", (event) => {
     if (event.target.closest("[data-close]")) closeModal();
   });

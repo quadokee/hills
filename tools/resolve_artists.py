@@ -270,11 +270,17 @@ def genius_avatar(name):
     photo = ""
     try:
         html = opener.open(req, timeout=8).read().decode("utf-8", "ignore")
-        if "images.genius.com" in html:
-            found = GENIUS_RE.findall(html)
-            if found:
-                found.sort(key=len)
-                photo = found[-1].split(".60")[0]
+        match = re.search(r'property="og:image"\s+content="(https://images\.genius\.com/[^"]+)"', html)
+        if not match:
+            match = re.search(r'content="(https://images\.genius\.com/[^"]+)"\s+property="og:image"', html)
+        candidate = match.group(1) if match else ""
+        if candidate:
+            try:
+                check = opener.open(urllib.request.Request(candidate, headers=UA), timeout=8)
+                if check.status == 200 and "image" in (check.headers.get("Content-Type") or ""):
+                    photo = candidate
+            except Exception:
+                photo = ""
     except Exception:
         photo = ""
     genius_cache[name] = photo

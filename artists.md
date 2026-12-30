@@ -24,7 +24,7 @@
 - zombiqe
 - akkiru1
 
-## breakout — Прорыв года
+## breakout — Фрешмен
 - cardinparis
 - TOLY SUMMER
 - Gazan

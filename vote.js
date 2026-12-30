@@ -10,7 +10,7 @@ if (deck) {
     favorite: "Любимый трек",
     favorite_album: "Любимый альбом",
     producer: "Продюсер года",
-    breakout: "Прорыв года",
+    breakout: "Фрешмен",
     hype: "Хайп",
     streamer: "Стримерский трек года",
     underground: "Андеграунд-артист года",
@@ -599,6 +599,14 @@ if (deck) {
           if (otherYearNoms.has(nom)) return isOtherYearRelease({ releaseDate: row.releaseDate });
           return true;
         });
+        if (artistNoms.has(nom)) {
+          const queryKey = normKey(term);
+          rows.sort((a, b) => {
+            const ax = normKey(a.artistName) === queryKey ? 0 : 1;
+            const bx = normKey(b.artistName) === queryKey ? 0 : 1;
+            return ax - bx;
+          });
+        }
         const unique = [];
         const seen = new Set();
         rows.forEach((row) => {
@@ -833,6 +841,7 @@ if (deck) {
             sourceId: `${sound.id || title}`,
             kind: "track",
             release,
+            popularity: Number(sound.playback_count || sound.likes_count || 0) || 0,
             meta: { artists: [user.username || slug], features: [], producers: [], album: "", cover: art, url: sound.permalink_url || "" },
           };
         })
@@ -867,6 +876,49 @@ if (deck) {
       .catch(() => null);
   };
 
+  const searchDeezerArtists = (nom, term) =>
+    new Promise((resolve) => {
+      if (!artistNoms.has(nom)) return resolve([]);
+      const cb = `__dza${++jsonpSeq}_${Date.now()}`;
+      const script = document.createElement("script");
+      let settled = false;
+      const finish = (value) => {
+        if (settled) return;
+        settled = true;
+        delete window[cb];
+        script.remove();
+        resolve(value);
+      };
+      window[cb] = (data) => {
+        const rows = ((data && data.data) || []).slice();
+        const queryKey = normKey(term);
+        rows.sort((a, b) => {
+          const ax = normKey(a.name) === queryKey ? 0 : 1;
+          const bx = normKey(b.name) === queryKey ? 0 : 1;
+          return ax - bx;
+        });
+        const items = rows.slice(0, 8).map((row) => {
+          const pic = row.picture_xl || row.picture_big || "";
+          const photo = pic.includes("/artist//") ? "" : pic;
+          return {
+            name: row.name,
+            sub: "Deezer",
+            photo,
+            source: "deezer",
+            sourceId: String(row.id),
+            kind: "artist",
+            popularity: Number(row.nb_fan) || 0,
+            meta: { artists: [row.name], features: [], producers: [row.name], album: "", cover: photo },
+          };
+        });
+        finish(items.filter((item) => item.name && passesNom(nom, item)));
+      };
+      script.onerror = () => finish([]);
+      script.src = `https://api.deezer.com/search/artist?q=${encodeURIComponent(term)}&limit=10&output=jsonp&callback=${cb}`;
+      document.head.append(script);
+      setTimeout(() => finish([]), 5000);
+    });
+
   const searchSoundcloud = (nom, term) => {
     const isArtist = artistNoms.has(nom);
     const oembedPromise = soundcloudOembed(nom, term);
@@ -896,6 +948,7 @@ if (deck) {
                       source: "soundcloud",
                       sourceId: String(user.id),
                       kind: "artist",
+                      popularity: Number(followers) || 0,
                       meta: { artists: [user.username], features: [], producers: [], album: "", cover: user.avatar_url || "", url: user.permalink_url || "" },
                     };
                   });
@@ -924,6 +977,7 @@ if (deck) {
                   sourceId: String(item.id),
                   kind: "track",
                   release,
+                  popularity: Number(followers) || 0,
                   meta: { artists: [user.username], features: [], producers: [], album: "", cover: art, url: item.permalink_url || "" },
                 };
                 return passesNom(nom, candidate) ? candidate : null;
@@ -964,6 +1018,21 @@ if (deck) {
       return { href: item.meta.url, title: "Genius", icon: geniusIcon };
     }
     return { href: spotifyUrl(item), title: "Найти в Spotify", icon: spotifyIcon };
+  };
+
+  const sortByRelevance = (term, items) => {
+    const q = normKey(term);
+    const scored = items.map((item) => {
+      const name = normKey(item.name);
+      const sub = normKey((item.sub || "").split("·")[0]);
+      let tier = 0;
+      if (name === q) tier = 3;
+      else if (sub === q) tier = 2;
+      else if (q && (name.includes(q) || q.includes(name))) tier = 1;
+      return { item, tier, popularity: Number(item.popularity) || 0 };
+    });
+    scored.sort((a, b) => b.tier - a.tier || b.popularity - a.popularity);
+    return scored.map((entry) => entry.item);
   };
 
   const renderResults = (nom, results, shown) => {
@@ -1087,13 +1156,17 @@ if (deck) {
     const token = ++searchToken;
     addResults.innerHTML = '<p class="modal-empty">Ищем…</p>';
     Promise.all([
+      searchDeezerArtists(nom, term),
       searchGenius(nom, term),
       searchSoundcloud(nom, term),
       searchItunes(nom, term).catch(() => []),
     ])
-      .then(([genius, soundcloud, itunes]) => {
+      .then(([deezer, genius, soundcloud, itunes]) => {
         if (token !== searchToken) return;
-        const merged = dedupeItems(nom, soundcloud.concat(genius, itunes).filter((item) => passesNom(nom, item)));
+        const ordered = artistNoms.has(nom)
+          ? deezer.concat(genius, itunes, soundcloud)
+          : soundcloud.concat(genius, itunes, deezer);
+        const merged = sortByRelevance(term, dedupeItems(nom, ordered.filter((item) => passesNom(nom, item))));
         lastResults = merged;
         shownCount = 6;
         renderResults(nom, merged, shownCount);

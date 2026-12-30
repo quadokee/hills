@@ -1,45 +1,63 @@
-# Hills — состояние на 2026-12-30 (v8)
+# Hills — состояние на 2026-12-30 (v10, вечер)
 
 ## Что это
-Статический сайт премии Hills для музыки СНГ. Хостинг — GitHub Pages, без сборки и бэкенда. Supabase не подключён (голоса и заявки — локально).
+Статический сайт премии Hills для музыки СНГ. GitHub Pages (`https://quadokee.github.io/hills/`), деплой через Actions (`main` + `workflow_dispatch`), без сборщика зависимостей: `npm run build` = `tools/build.mjs` (копирует в `dist`, проверяет JS/JSON, собирает `featured.json`).
+Repo: `github.com/quadokee/hills`, push по SSH.
 
 ## Файлы
-- `index.html` — главная: hero, список 10 номинаций (ссылки на голосование), футер.
-- `vote.html` — голосование: 10 слайдов, на десктопе горизонтальный слайдер со стрелками/клавиатурой/свайпом, на мобильном (`<= 760px`) вертикальные списки.
-- `support.html`, `thanks.html` — донат и благодарности.
-- `styles.css` — тёмная тема `#0c0b0b`, акценты: red, amber, sage, bone, clay, gold, berry, olive, copper, ivory. Без фиолетового/синего и свечений.
-- `app.js` — меню-гамбургер, параллакс гор (4 хребта), reveal-анимации.
-- `vote.js` — голосование, поиск «Предложить», капча, промо-механика.
-- `captcha.js` — слайдер-капча; опционально Cloudflare Turnstile.
-- `config.js` — `telegram`, `geniusProxy`, `soundcloudClientId`, `turnstileKey`, `rotateThreshold`.
-- `data/nominees.json` — номинации сезона (обновляется парсером).
-- `data/artists.json` — 36 артистов/продюсеров СНГ (стартовый список, фото — обложки Apple).
-- `assets/logo.svg` — лого-горы.
-- `tools/parse_charts.py` — парсер: топ-100 Apple Music RU/KZ/UA/BY, фильтр 2026, кириллица, Deezer-аватарки.
-- `tools/parse_genius.py` — обогащение продюсерами/фитами через Genius API (нужен `GENIUS_TOKEN`).
-- `supabase/functions/genius-search/index.ts` — Edge Function прокси Genius (для `geniusProxy`).
+- `index.html` — главная: лого-горы с контуром, hero («Голосовать» крупнее / «Номинации» ниже на мобиле), 9 номинаций (клик → `vote.html?nom=…`), футер. Кнопки «Голосовать» ведут на `vote.html?notice=1`.
+- `vote.html` — голосование: 9 слайдов, десктоп и мобильный — один экран на номинацию, листание стрелками/свайпом/клавишами. На мобиле кандидаты вертикальным списком (до 5 строк без внутреннего скролла), «Предложить» в нижней панели над «Номинировать»; на десктопе «Предложить» в шапке слайда. Кнопка «Номинировать» красится в цвет номинации (`--nom`). Дисклеймер (#voteNotice) выезжает на `?notice=1`.
+- `support.html` — DonationAlerts (`/r/manageroat`) + крипта (Solana, Tron TRC-20, Ethereum ERC-20, TON, иконки из Twitch-проекта, кнопка копирования).
+- `thanks.html` — благодарности (заглушка).
+- `404.html` — редирект `/vote` → `vote.html`, прочее → корень репо.
+- `styles.css`, `app.js`, `vote.js`, `captcha.js`, `config.js` (подключены с `?v=11` — кэш-бастинг; при правках CSS/JS поднимать версию).
+- `artists.md` — ручной лайн-ап по номинациям (до 5 строк `- …` на секцию). Ключи: album, track, producer, breakout, hype, streamer, underground, favorite_album, favorite. Формат строки: `- текст`, можно `- имя | подпись | фото | 2026-05-01 | kind | albumType`.
+- `data/nominees.json` — сырьё парсера (сезон), `data/lineup.json` — резолвнутый и провалидированный лайн-ап из artists.md, `data/featured.json` — итог для фронта (max 5, генерируется build), `data/artists.json` — стартовый список, `data/producers.json` — цель парсера продюсеров.
+- `tools/parse_charts.py` — чарты Apple Music RU/KZ/UA/BY за 2026, Deezer-аватарки, валидация.
+- `tools/resolve_artists.py` — artists.md → lineup.json: Deezer → iTunes, Genius-аватарки через `HILLS_PROXY` (og:image + проверка 200), SoundCloud oEmbed-фолбэк, фаззи-матч, валидация дат/типов, срез скобок, дедуп.
+- `tools/parse_genius_producers.py` — парсер продюсеров через Genius API (нужен `GENIUS_TOKEN`).
+- `tools/build.mjs` — сборка.
+- `supabase/schema.sql` — таблицы seasons, nominees, write_ins, votes, вьюха vote_counts, индексы, RLS.
+- `supabase/functions/genius-search`, `supabase/functions/sc-search` — Edge Function прокси (готовы к деплою).
+- `package.json`, `.gitignore`, `.github/workflows/deploy.yml`.
 
-## Номинации (10)
-album — Альбом года; favorite — Любимый трек (любой год); track — Трек года; beat — Бит года; producer — Продюсер года; breakout — Прорыв года; hype — Хайп; streamer — Стримерский трек года; underground — Андеграунд-артист года; oldschool — Старая школа.
+## Номинации (9)
+1. album — Альбом года (2026, только album, ≥6 треков)
+2. track — Трек года (2026)
+3. favorite — Любимый трек (любой год, кроме 2026)
+4. favorite_album — Любимый альбом (только альбом, любой год, кроме 2026)
+5. producer — Продюсер года (артисты; лайн-ап: 555kenichi, rayx, greyrock, zombiqe, akkiru1)
+6. breakout — Прорыв года (артисты)
+7. hype — Хайп (2026, треки)
+8. streamer — Стримерский трек года (2026)
+9. underground — Андеграунд-артист года (артисты; Tewiq первый)
 
-Проверка 2026 года действует для album, track, beat, hype, streamer (и в парсере, и в поиске «Предложить», и для Genius-хитов).
+Удалены: «Старая школа», «Бит года».
 
-## Данные сейчас (data/nominees.json)
-album 12, favorite 17, track 24, beat 6, producer 6, breakout 12, hype 10, streamer 7, underground 8, oldschool 13.
-Стримеры (треки 2026): Влад Раговский — «Кондиции (Слэй Кинг)», «Кентавр»; МЕЛСТРОЙ — «Game»; 5opka — «Русский Канье», «Завоз»; T2x2 — «Не Фурри»; Егорик — «Оушен».
-Андеграунд: Tewiq, madk1d, Овсянкин, ЗАМАЙ, Полка, Кишлак, Слава КПСС, LIL KRYSTALLL.
-Старая школа: Каспийский Груз, Кровосток, АК-47, CENTR, Триада, Смоки Мо, Каста, Типси Тип, Рем Дигга, Хамиль, Murovei, Крип-А-Крип, Гуф.
+## Валидация релизов
+- Стоп-слова в названии (регистронезависимо): single, remix, remix pack, sped up, slowed, instrumental, acapella, live, demo.
+- 2026-номинации (album/track/hype/streamer): полная дата строго 2026-01-01..2026-12-31.
+- favorite/favorite_album: валидная дата и год ≠ 2026.
+- Album: kind/albumType = album, trackCount ≥ 6 (если есть).
+- Проверка дублируется: `parse_charts.py`, `resolve_artists.py`, `build.mjs`, `vote.js` (загрузка, рендер, поиск, клик), Edge Function genius-search.
+- Дубликаты режутся по нормализованному `название|артист` (артисты — по имени) в поиске и рендере.
 
-## Как это работает
-- «Номинировать» → капча (слайдер, 1 раз на 30 мин сессии) → голос в cookie `hills_votes_v3` + localStorage → через 380 мс переход к следующей номинации.
-- «Предложить»: поиск iTunes (лимит 50, показ по 6, кнопка «Ещё»), Genius через `geniusProxy` (если задан), SoundCloud через `soundcloudClientId` (только артисты, с проверкой имени по iTunes/Genius). Иконка Spotify в строке открывает поиск трека в Spotify. Типы проверяются строго (альбом/трек/артист).
-- Кастомные варианты, счётчики и промо — localStorage. Ротация: `maybePromote()` — при пороге `rotateThreshold` случайный кандидат взвешенно по голосам заменяет случайный слот.
-- Аватарки артистов — Deezer `picture_xl` (в парсере и через JSONP в поиске).
+## Поиск «Предложить»
+- iTunes Search (limit 50, показ по 6, кнопка «Ещё»), тип строго по номинации (артист/трек/альбом), дедуп по имени (фикс для артистов — ключ по artistName).
+- Genius через `geniusProxy` (хиты верифицируются через iTunes по дате/типу/стоп-словам).
+- SoundCloud: oEmbed профиля (аватар артиста, CORS ок), Widget API (`scWidgetTracks`) — треки профиля по нику без CORS, api-v2 через `soundcloudClientId` (в config прописан публичный) или `soundcloudProxy`.
+- Внешние ссылки в строке результата: артисты → Genius (`genius.com/artists/<имя>`), SC-треки → SoundCloud (permalink/поиск), Genius-треки → Genius, iTunes → поиск Spotify.
+- Аватарки артистов: Genius og:image (приоритет) → Deezer picture_xl (JSONP в поиске) → iTunes → SoundCloud.
 
-## Что осталось / дальше
-- Главный список треков/номинантов на сезон собирает ARCHITECT вручную (полный список с иллюстрациями), затем подменить/дополнить `data/nominees.json`.
-- Подключить Supabase (бесплатный тариф: 500 МБ БД, 1 ГБ файлов, 5 ГБ трафика): только URL и метаданные, обложки не хранить; таблицы nominees, custom_submissions, votes, unique(source, source_id).
-- Задеплоить `genius-search` Edge Function и прописать `geniusProxy`; пройтись `parse_genius.py` с `GENIUS_TOKEN`.
-- Ключи `soundcloudClientId` и `turnstileKey` — опционально.
-- Сезонная ротация и подсчёт голосов — перенести на сервер (Edge Function) со скрытой логикой.
+## Голосование и антибот
+- Голоса: cookie `hills_votes_v3` + localStorage; кастомные/счётчики/промо — localStorage. Тестовый режим, Supabase ещё не подключён.
+- После «Номинировать» → капча-слайдер (30 мин сессии; опционально Cloudflare Turnstile по `turnstileKey`) → переход к следующей номинации от проголосованной.
+- Ротация `maybePromote`: порог `rotateThreshold`, случайный кандидат взвешенно по голосам заменяет случайный слот.
+- Дисклеймер: `vote.html?notice=1` → окно «Перед голосованием» (инлайн z-index 2, подложка z-index 0).
+
+## Что дальше
+- ARCHITECT заполняет artists.md; после правок: `HILLS_PROXY=http://127.0.0.1:20171 python3 tools/resolve_artists.py && npm run build` (прокси нужен для Genius-аватарок; без прокси — Deezer/iTunes/SC).
+- Пуш: `git add . && git commit -m "..." && git push`; при правке CSS/JS поднять `?v=12` в html (кэш Pages).
+- Подключить Supabase: применить `supabase/schema.sql`, задеплоить `genius-search`/`sc-search`, перенести голоса/кастомы с cookie на таблицы, заполнить `geniusProxy`/`soundcloudProxy`, прогнать `parse_genius_producers.py` с `GENIUS_TOKEN`, ротацию и подсчёт голосов убрать в Edge Function.
+- Опционально: Cloudflare Turnstile (`turnstileKey`), кастомный домен (hillsnominate.io не куплен/DNS нет; бесплатно — только github.io или is-a.dev/Cloudflare Pages).
 - Раздел Twitch — позже.

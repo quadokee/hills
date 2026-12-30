@@ -214,7 +214,7 @@
         }
       },
       {
-        "name": "Одаривает (Prod. by Heronwater)",
+        "name": "Одаривает",
         "sub": "Heronwater",
         "photo": "https://cdn-images.dzcdn.net/images/cover/3249912ce301d39ad6e043485d670504/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
@@ -471,9 +471,9 @@
       },
       {
         "name": "Onda Andar",
-        "sub": "Genius",
-        "photo": "https://images.genius.com/b9aeb884aa636430e0960402a802dae8.1000x1000x1.png",
-        "source": "genius",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
         "sourceId": "285630331",
         "kind": "artist",
         "meta": {
@@ -483,7 +483,7 @@
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://images.genius.com/b9aeb884aa636430e0960402a802dae8.1000x1000x1.png"
+          "cover": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg"
         }
       },
       {
@@ -636,7 +636,7 @@
         }
       },
       {
-        "name": "Кондиции (Слэй Кинг)",
+        "name": "Кондиции",
         "sub": "Влад Раговский · 2026",
         "photo": "https://cdn-images.dzcdn.net/images/cover/5dcc1eb90428825b4051947731c95036/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
@@ -709,9 +709,9 @@
       },
       {
         "name": "Onda Andar",
-        "sub": "Genius",
-        "photo": "https://images.genius.com/b9aeb884aa636430e0960402a802dae8.1000x1000x1.png",
-        "source": "genius",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
         "sourceId": "285630331",
         "kind": "artist",
         "meta": {
@@ -721,7 +721,7 @@
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://images.genius.com/b9aeb884aa636430e0960402a802dae8.1000x1000x1.png"
+          "cover": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg"
         }
       },
       {

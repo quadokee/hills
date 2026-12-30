@@ -123,3 +123,35 @@ copyButtons.forEach((button) => {
     }
   });
 });
+
+const voteNotice = document.getElementById("voteNotice");
+
+if (voteNotice) {
+  const noticeOk = document.getElementById("noticeOk");
+  let noticeTarget = "";
+  const closeNotice = () => {
+    voteNotice.classList.remove("is-open");
+    setTimeout(() => {
+      voteNotice.hidden = true;
+    }, 220);
+  };
+  document.querySelectorAll('a.btn[href^="vote.html"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      noticeTarget = link.getAttribute("href");
+      voteNotice.hidden = false;
+      requestAnimationFrame(() => voteNotice.classList.add("is-open"));
+    });
+  });
+  if (noticeOk) {
+    noticeOk.addEventListener("click", () => {
+      if (noticeTarget) location.href = noticeTarget;
+    });
+  }
+  voteNotice.querySelectorAll("[data-notice-close]").forEach((el) => {
+    el.addEventListener("click", closeNotice);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !voteNotice.hidden) closeNotice();
+  });
+}

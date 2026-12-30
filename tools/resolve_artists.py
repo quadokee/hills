@@ -384,6 +384,10 @@ def main():
             if not item:
                 dropped[nom] = dropped.get(nom, 0) + 1
                 continue
+            if nom not in ARTIST_NOMS and "(" not in line:
+                stripped = re.sub(r"\s*\([^)]*\)\s*$", "", item.get("name") or "").strip()
+                if stripped:
+                    item["name"] = stripped
             key = norm(item.get("name"))
             if not key or key in seen:
                 dropped[nom] = dropped.get(nom, 0) + 1

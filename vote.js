@@ -246,18 +246,16 @@ if (deck) {
   const fitCandWidth = (nom) => {
     const row = document.querySelector(`.slide-row[data-row="${nom}"]`);
     if (!row) return;
-    if (mobileQuery.matches) {
-      row.style.removeProperty("--cand-w");
-      return;
-    }
     const count = row.querySelectorAll(".cand").length;
     if (!count) return;
     const style = getComputedStyle(row);
     const gap = parseFloat(style.columnGap) || 16;
     const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
     const avail = row.clientWidth - pad;
-    const per = Math.min(count, 6);
-    const width = Math.floor((avail - gap * (per - 1)) / per);
+    const isMobile = mobileQuery.matches;
+    const per = Math.min(count, isMobile ? 2 : 6);
+    const cap = isMobile ? 190 : 9999;
+    const width = Math.min(cap, Math.floor((avail - gap * (per - 1)) / per));
     row.style.setProperty("--cand-w", `${Math.max(96, width)}px`);
   };
 
@@ -318,13 +316,6 @@ if (deck) {
       tab.setAttribute("aria-selected", String(active));
       if (active && scroll) tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     });
-    if (mobileQuery.matches) {
-      const slide = document.querySelector(`.slide[data-nom="${nom}"]`);
-      if (slide && scroll) slide.scrollIntoView({ behavior: "smooth", block: "start" });
-      indexEl.textContent = String(current + 1).padStart(2, "0");
-      renderControls();
-      return;
-    }
     track.style.transform = `translate3d(-${(current * 100) / order.length}%, 0, 0)`;
     indexEl.textContent = String(current + 1).padStart(2, "0");
     prevBtn.disabled = current === 0;
@@ -340,7 +331,7 @@ if (deck) {
   nextBtn.addEventListener("click", () => goTo(current + 1));
 
   document.addEventListener("keydown", (event) => {
-    if (!modal.hidden || mobileQuery.matches) return;
+    if (!modal.hidden) return;
     if (event.key === "ArrowLeft") goTo(current - 1);
     if (event.key === "ArrowRight") goTo(current + 1);
   });
@@ -352,7 +343,7 @@ if (deck) {
     touchY = event.touches[0].clientY;
   }, { passive: true });
   deck.addEventListener("touchend", (event) => {
-    if (mobileQuery.matches) return;
+    if (event.target.closest && event.target.closest(".slide-row")) return;
     const dx = event.changedTouches[0].clientX - touchX;
     const dy = event.changedTouches[0].clientY - touchY;
     if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -426,8 +417,9 @@ if (deck) {
       updateSelection(nom);
       renderControls();
       maybePromote(nom);
+      const votedIndex = order.indexOf(nom);
       setTimeout(() => {
-        if (current < order.length - 1) goTo(current + 1);
+        if (votedIndex >= 0 && votedIndex < order.length - 1) goTo(votedIndex + 1);
       }, 380);
     });
   };
@@ -628,31 +620,69 @@ if (deck) {
     return Promise.all(checks).then((flags) => flags.some(Boolean));
   };
 
+  const scUser = (id) =>
+    fetch(`https://api-v2.soundcloud.com/users/${id}?client_id=${encodeURIComponent(cfg.soundcloudClientId)}`)
+      .then((res) => res.json())
+      .catch(() => null);
+
+  const scAllowed = (username, followers) => {
+    if (followers >= 50) return Promise.resolve(true);
+    return verifyArtist(username || "");
+  };
+
   const searchSoundcloud = (nom, term) => {
-    if (!cfg.soundcloudClientId || !artistNoms.has(nom)) return Promise.resolve([]);
-    const url = `https://api.soundcloud.com/users?q=${encodeURIComponent(term)}&client_id=${encodeURIComponent(cfg.soundcloudClientId)}&limit=8`;
+    if (!cfg.soundcloudClientId) return Promise.resolve([]);
+    const isArtist = artistNoms.has(nom);
+    const url = `https://api-v2.soundcloud.com/search?q=${encodeURIComponent(term)}&client_id=${encodeURIComponent(cfg.soundcloudClientId)}&limit=12`;
     return fetch(url)
       .then((res) => res.json())
-      .then((users) => {
-        const rows = Array.isArray(users) ? users : [];
-        return Promise.all(
-          rows.slice(0, 8).map((user) =>
-            verifyArtist(user.username || "").then((ok) =>
-              ok
-                ? {
-                    name: user.username,
-                    sub: "SoundCloud · проверен",
-                    photo: (user.avatar_url || "").replace("-large", "-t500x500"),
-                    source: "soundcloud",
-                    sourceId: String(user.id),
-                    meta: { artists: [user.username], features: [], producers: [], album: "", cover: user.avatar_url || "", url: user.permalink_url || "" },
-                  }
-                : null
-            )
-          )
+      .then(async (data) => {
+        const col = (data && data.collection) || [];
+        if (isArtist) {
+          const users = col.filter((item) => item.kind === "user").slice(0, 6);
+          const items = await Promise.all(
+            users.map((user) => {
+              const followers = user.followers_count || 0;
+              return scAllowed(user.username, followers).then((ok) => {
+                if (!ok) return null;
+                const pic = (user.avatar_url || "").replace("-large", "-t500x500");
+                return {
+                  name: user.username,
+                  sub: `SoundCloud · ${followers} подписчиков`,
+                  photo: pic,
+                  source: "soundcloud",
+                  sourceId: String(user.id),
+                  meta: { artists: [user.username], features: [], producers: [], album: "", cover: user.avatar_url || "", url: user.permalink_url || "" },
+                };
+              });
+            })
+          );
+          return items.filter(Boolean);
+        }
+        const tracks = col.filter((item) => item.kind === "track" && item.user).slice(0, 7);
+        const items = await Promise.all(
+          tracks.map(async (item) => {
+            const user = item.user || {};
+            let followers = user.followers_count;
+            if (typeof followers !== "number" && user.id) {
+              const full = await scUser(user.id);
+              followers = full && typeof full.followers_count === "number" ? full.followers_count : 0;
+            }
+            const ok = await scAllowed(user.username, followers || 0);
+            if (!ok) return null;
+            const art = (item.artwork_url || user.avatar_url || "").replace("-large", "-t500x500");
+            return {
+              name: item.title,
+              sub: `${user.username} · SoundCloud`,
+              photo: art,
+              source: "soundcloud",
+              sourceId: String(item.id),
+              meta: { artists: [user.username], features: [], producers: [], album: "", cover: art, url: item.permalink_url || "" },
+            };
+          })
         );
+        return items.filter(Boolean);
       })
-      .then((items) => items.filter(Boolean))
       .catch(() => []);
   };
 
@@ -775,20 +805,23 @@ if (deck) {
   });
 
   const loadNominees = () =>
-    fetch("data/nominees.json")
-      .then((res) => res.json())
-      .then((data) => {
-        const noms = data.nominations || {};
-        order.forEach((nom) => {
-          base[nom] = (noms[nom] || []).map((item) => ({
-            name: item.name,
-            sub: item.sub,
-            photo: item.photo,
-            source: item.source || "itunes",
-            sourceId: item.sourceId || item.name,
-          }));
-        });
+    Promise.all([
+      fetch("data/nominees.json").then((res) => res.json()),
+      fetch("data/featured.json").then((res) => (res.ok ? res.json() : null)).catch(() => null),
+    ]).then(([data, featured]) => {
+      const noms = data.nominations || {};
+      const lineup = (featured && featured.lineups) || {};
+      order.forEach((nom) => {
+        const chosen = Array.isArray(lineup[nom]) && lineup[nom].length ? lineup[nom] : noms[nom] || [];
+        base[nom] = chosen.slice(0, 5).map((item) => ({
+          name: item.name,
+          sub: item.sub,
+          photo: item.photo,
+          source: item.source || "itunes",
+          sourceId: item.sourceId || item.name,
+        }));
       });
+    });
 
   const loadFallback = () =>
     fetch("data/artists.json")

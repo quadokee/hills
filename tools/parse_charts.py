@@ -13,6 +13,42 @@ SEASON_START = "2026-01-01"
 SEASON_END = date.today().isoformat()
 CYR = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]")
 SEASONAL = re.compile(r"рождеств|нов(ый|ого) год|дед мороз|christmas|new year|новогодн|last christmas", re.I)
+BAD_TITLE = re.compile(r"\b(single|remix|remix pack|sped up|slowed|instrumental|acapella|live|demo)\b", re.I)
+DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})")
+
+
+def parse_iso_date(value):
+    if not isinstance(value, str):
+        return None
+    match = DATE_RE.match(value.strip())
+    if not match:
+        return None
+    try:
+        return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    except ValueError:
+        return None
+
+
+def is_strict_2026_release(item):
+    raw = item.get("release") or item.get("releaseDate") or item.get("release_date") or item.get("released")
+    parsed = parse_iso_date(raw)
+    if not parsed:
+        return False
+    return parsed.year == 2026
+
+
+def is_junk_title(title):
+    return bool(BAD_TITLE.search(title or ""))
+
+
+def is_album_eligible(title, collection_type=None, track_count=None):
+    if is_junk_title(title):
+        return False
+    if collection_type and collection_type.lower() != "album":
+        return False
+    if isinstance(track_count, int) and track_count < 6:
+        return False
+    return True
 
 
 def get(url):
@@ -44,7 +80,7 @@ def collect_chart():
             name = entry.get("im:name", {}).get("label", "")
             artist = entry.get("im:artist", {}).get("label", "")
             genre = entry.get("category", {}).get("attributes", {}).get("label", "")
-            if SEASONAL.search(name) or not is_cis(name, artist, genre):
+            if SEASONAL.search(name) or is_junk_title(name) or not is_cis(name, artist, genre):
                 continue
             track_id = entry.get("id", {}).get("attributes", {}).get("im:id", "")
             images = entry.get("im:image", [])
@@ -63,6 +99,8 @@ def collect_chart():
                 "genre": genre,
                 "artist": artist,
                 "released": released,
+                "release": released,
+                "kind": "track",
                 "score": 0.0,
                 "meta": {"artists": [artist], "features": [], "producers": [], "album": album, "cover": cover, "url": link},
             })
@@ -100,6 +138,8 @@ def artist_albums(artist_id):
             "released": (row.get("releaseDate") or "")[:10],
             "photo": upscale(row.get("artworkUrl100", "")),
             "sourceId": str(row.get("collectionId", "")),
+            "collectionType": row.get("collectionType"),
+            "trackCount": row.get("trackCount"),
         })
     albums.sort(key=lambda x: x["released"], reverse=True)
     return albums
@@ -130,6 +170,8 @@ def build_albums(tracks):
                 continue
             if re.search(r"-( Single| EP)$", album["name"], re.I) or SEASONAL.search(album["name"]):
                 continue
+            if not is_album_eligible(album["name"], album.get("collectionType"), album.get("trackCount")):
+                continue
             if album["sourceId"] in seen_ids:
                 continue
             seen_ids.add(album["sourceId"])
@@ -141,6 +183,10 @@ def build_albums(tracks):
                 "sourceId": album["sourceId"],
                 "meta": {"artists": [album["artist"]], "features": [], "producers": [], "album": album["name"], "cover": album["photo"]},
                 "released": album["released"],
+                "release": album["released"],
+                "kind": "album",
+                "albumType": "album",
+                "trackCount": album.get("trackCount"),
             })
             break
     return albums[:20]
@@ -168,6 +214,8 @@ def build_breakout(tracks):
             result.append({
                 "name": artist,
                 "sub": f"дебют {earliest[:4]}",
+                "kind": "artist",
+                "release": earliest,
                 "photo": cover,
                 "source": "itunes",
                 "sourceId": str(artist_id),
@@ -185,6 +233,8 @@ def build_hype(tracks):
     out = []
     for item in tracks:
         g = item["genre"].lower()
+        if not is_strict_2026_release(item) or is_junk_title(item["name"]):
+            continue
         if marker.search(item["name"]) or (any(word in g for word in genres) and item["sourceId"] not in taken):
             out.append(item)
     return out[:18]
@@ -242,12 +292,16 @@ def deezer_track(artist, title):
                 pass
         if not released.startswith("2026"):
             continue
+        if is_junk_title(title):
+            continue
         return {
             "name": title,
             "sub": f"{artist} · 2026",
             "photo": cover,
             "source": "deezer",
             "sourceId": str(row.get("id", "")),
+            "release": released,
+            "kind": "track",
             "meta": {"artists": [artist], "features": [], "producers": [], "album": album.get("title", ""), "cover": cover, "released": released},
         }
     return None
@@ -270,6 +324,8 @@ def itunes_track(artist, title):
         artist_hit = row.get("artistName") or ""
         if artist.lower() not in artist_hit.lower() and artist_hit.lower() not in artist.lower():
             continue
+        if is_junk_title(row.get("trackName") or ""):
+            continue
         cover = upscale(row.get("artworkUrl100", ""))
         return {
             "name": row.get("trackName"),
@@ -277,6 +333,8 @@ def itunes_track(artist, title):
             "photo": cover,
             "source": "itunes",
             "sourceId": str(row.get("trackId", "")),
+            "release": released,
+            "kind": "track",
             "meta": {"artists": [row.get("artistName", artist)], "features": [], "producers": [], "album": row.get("collectionName", ""), "cover": cover, "released": released},
         }
     return None
@@ -336,6 +394,7 @@ def artist_card(query, sub=None, strict=False):
         "photo": photo,
         "source": "itunes",
         "sourceId": str(aid),
+        "kind": "artist",
         "meta": {"artists": [query], "features": [], "producers": [], "album": "", "cover": photo},
     }
 
@@ -360,7 +419,7 @@ def build_streamer_tracks():
     out = []
     for artist, title in STREAMER_TRACKS:
         item = itunes_track(artist, title) or deezer_track(artist, title)
-        if item:
+        if item and is_strict_2026_release(item) and not is_junk_title(item["name"]):
             out.append(item)
     return out
 
@@ -381,6 +440,8 @@ def build_favorite():
                 continue
             if artist.lower() not in (row.get("artistName") or "").lower():
                 continue
+            if is_junk_title(row.get("trackName") or ""):
+                continue
             tid = str(row.get("trackId", ""))
             if tid in seen:
                 continue
@@ -392,6 +453,8 @@ def build_favorite():
                 "photo": cover,
                 "source": "itunes",
                 "sourceId": tid,
+                "release": (row.get("releaseDate") or "")[:10],
+                "kind": "track",
                 "meta": {"artists": [row.get("artistName", artist)], "features": [], "producers": [], "album": row.get("collectionName", ""), "cover": cover, "released": (row.get("releaseDate") or "")[:10]},
             })
             break
@@ -411,6 +474,7 @@ def build_producers():
         out.append({
             "name": row["name"],
             "sub": f"{row.get('country', 'СНГ')} · {row.get('genre', 'production')}",
+            "kind": "artist",
             "photo": photo,
             "source": "itunes",
             "sourceId": row["name"],
@@ -419,13 +483,20 @@ def build_producers():
     return out
 
 
+VALIDATION_FIELDS = ("release", "kind", "albumType", "trackCount")
+
+
 def clean(item):
-    return {k: item[k] for k in ("name", "sub", "photo", "source", "sourceId", "meta")}
+    out = {k: item[k] for k in ("name", "sub", "photo", "source", "sourceId", "meta")}
+    for key in VALIDATION_FIELDS:
+        if item.get(key) not in (None, ""):
+            out[key] = item[key]
+    return out
 
 
 def main():
-    tracks = collect_chart()
-    albums = build_albums(tracks)
+    tracks = [t for t in collect_chart() if is_strict_2026_release(t) and not is_junk_title(t["name"])]
+    albums = [a for a in build_albums(tracks) if is_strict_2026_release(a) and is_album_eligible(a["name"], a.get("albumType"), a.get("trackCount"))]
     breakout = build_breakout(tracks)
     hype = build_hype(tracks)
     producers = build_producers()

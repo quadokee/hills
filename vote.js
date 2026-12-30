@@ -66,7 +66,44 @@ if (deck) {
   };
   const artistNoms = new Set(["producer", "breakout", "underground", "oldschool"]);
   const yearNoms = new Set(["album", "track", "beat", "hype", "streamer"]);
+  const releaseNoms = new Set(["album", "track", "hype", "streamer"]);
   const seasonYear = "2026";
+  const junkTitle = /\b(single|remix|remix pack|sped up|slowed|instrumental|acapella|live|demo)\b/i;
+  const dateRe = /^(\d{4})-(\d{2})-(\d{2})/;
+  const yearError = "Допускаются только релизы 2026 года";
+  const albumError = "Только альбомы 2026 года: не синглы, EP, ремиксы и не короче 6 треков";
+
+  const parseIsoDate = (value) => {
+    if (typeof value !== "string") return null;
+    const match = value.trim().match(dateRe);
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
+    return { year, month, day };
+  };
+
+  const isStrict2026Release = (item) => {
+    const raw = item.release || item.releaseDate || item.release_date;
+    const parsed = parseIsoDate(raw);
+    return Boolean(parsed && parsed.year === 2026);
+  };
+
+  const isJunkTitle = (title) => junkTitle.test(title || "");
+
+  const passesNom = (nom, item) => {
+    if (!item || !item.name) return false;
+    if (isJunkTitle(item.name)) return false;
+    if (nom === "album") {
+      if ((item.albumType || item.collectionType || "album").toLowerCase() !== "album") return false;
+      if (typeof item.trackCount === "number" && item.trackCount < 6) return false;
+      return isStrict2026Release(item);
+    }
+    if (releaseNoms.has(nom)) return isStrict2026Release(item);
+    return true;
+  };
   const fallback = {
     album: ["Скриптонит", "Молчат Дома", "Oxxxymiron", "ЛСП"],
     favorite: ["Скриптонит", "Oxxxymiron", "Хаски"],
@@ -186,9 +223,11 @@ if (deck) {
   };
 
   const candidatesFor = (nom) => {
-    const main = (base[nom] || []).concat(promoted[nom] || []);
+    const main = (base[nom] || []).concat(promoted[nom] || []).filter((item) => passesNom(nom, item));
     const added = (custom[nom] || []).filter(
-      (entry) => !main.some((item) => `${item.source}:${item.sourceId}` === `${entry.source}:${entry.sourceId}`)
+      (entry) =>
+        passesNom(nom, entry) &&
+        !main.some((item) => `${item.source}:${item.sourceId}` === `${entry.source}:${entry.sourceId}`)
     );
     return added.concat(main);
   };
@@ -508,7 +547,13 @@ if (deck) {
       .then(async (data) => {
         const rows = (data.results || []).filter((row) => {
           if (!passesType(nom, row)) return false;
-          if (yearNoms.has(nom)) return (row.releaseDate || "").startsWith(seasonYear);
+          const title = nom === "album" ? row.collectionName : row.trackName || "";
+          if (!artistNoms.has(nom) && isJunkTitle(title)) return false;
+          if (nom === "album") {
+            if (row.collectionType !== "Album") return false;
+            if (typeof row.trackCount === "number" && row.trackCount < 6) return false;
+          }
+          if (yearNoms.has(nom) && !artistNoms.has(nom)) return isStrict2026Release({ releaseDate: row.releaseDate });
           return true;
         });
         const unique = [];
@@ -531,6 +576,7 @@ if (deck) {
             photo: photosList[i],
             source: "itunes",
             sourceId: String(row.artistId),
+            kind: "artist",
             meta: { artists: [row.artistName], features: [], producers: [row.artistName], album: "", cover: photosList[i] },
           }));
         }
@@ -541,6 +587,10 @@ if (deck) {
             photo: upscale(row.artworkUrl100),
             source: "itunes",
             sourceId: String(row.collectionId),
+            kind: "album",
+            albumType: row.collectionType || "album",
+            trackCount: typeof row.trackCount === "number" ? row.trackCount : undefined,
+            release: (row.releaseDate || "").slice(0, 10),
             meta: { artists: [row.artistName], features: [], producers: [], album: row.collectionName, cover: upscale(row.artworkUrl100) },
           }));
         }
@@ -550,6 +600,8 @@ if (deck) {
           photo: upscale(row.artworkUrl100),
           source: "itunes",
           sourceId: String(row.trackId),
+          kind: "track",
+          release: (row.releaseDate || "").slice(0, 10),
           meta: { artists: [row.artistName], features: [], producers: [], album: row.collectionName || "", cover: upscale(row.artworkUrl100) },
         }));
       });
@@ -562,28 +614,37 @@ if (deck) {
       .then((res) => res.json())
       .then(async (data) => {
         const hits = Array.isArray(data) ? data : data.hits || [];
-        const valid = hits.filter((hit) => hit && hit.type === allowed && hit.title && (hit.artist || hit.artists));
-        const kept = yearNoms.has(nom)
-          ? (await Promise.all(valid.map((hit) => {
-              const artist = Array.isArray(hit.artists) ? hit.artists[0] || "" : hit.artist || "";
-              const entity = nom === "album" ? "album" : "song";
-              return fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(`${hit.title} ${artist}`)}&entity=${entity}&limit=5&country=ru`)
-                .then((res) => res.json())
-                .then((data) => (data.results || []).some((row) =>
-                  ((row.trackName || row.collectionName || "").toLowerCase() === hit.title.toLowerCase()) &&
-                  (row.releaseDate || "").startsWith(seasonYear)
-                ))
-                .catch(() => false)
-                .then((ok) => (ok ? hit : null));
-            }))).filter(Boolean)
-          : valid;
-        return kept
+        const valid = hits.filter((hit) => hit && hit.type === allowed && hit.title && (hit.artist || hit.artists) && !isJunkTitle(hit.title));
+        const verified = await Promise.all(valid.map((hit) => {
+          const artist = Array.isArray(hit.artists) ? hit.artists[0] || "" : hit.artist || "";
+          const entity = nom === "album" ? "album" : "song";
+          return fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(`${hit.title} ${artist}`)}&entity=${entity}&limit=5&country=ru`)
+            .then((res) => res.json())
+            .then((data) => {
+              const row = (data.results || []).find((r) => {
+                const title = nom === "album" ? r.collectionName : r.trackName;
+                if (!title || title.toLowerCase() !== hit.title.toLowerCase()) return false;
+                if (nom === "album" && r.collectionType !== "Album") return false;
+                if (nom === "album" && typeof r.trackCount === "number" && r.trackCount < 6) return false;
+                if (!artistNoms.has(nom) && isJunkTitle(title)) return false;
+                return true;
+              });
+              if (!row) return null;
+              const release = (row.releaseDate || "").slice(0, 10);
+              if (releaseNoms.has(nom) && !isStrict2026Release({ release })) return null;
+              return { ...hit, release, kind: artistNoms.has(nom) ? "artist" : nom === "album" ? "album" : "track" };
+            })
+            .catch(() => null);
+        }));
+        return verified.filter(Boolean)
           .map((hit) => ({
             name: hit.title,
             sub: Array.isArray(hit.artists) ? hit.artists.join(", ") : hit.artist || "",
             photo: hit.cover || "",
             source: "genius",
             sourceId: String(hit.id),
+            release: hit.release || "",
+            kind: hit.kind || "",
             meta: {
               artists: Array.isArray(hit.artists) ? hit.artists : [hit.artist || ""],
               features: hit.features || [],
@@ -652,6 +713,7 @@ if (deck) {
                   photo: pic,
                   source: "soundcloud",
                   sourceId: String(user.id),
+                  kind: "artist",
                   meta: { artists: [user.username], features: [], producers: [], album: "", cover: user.avatar_url || "", url: user.permalink_url || "" },
                 };
               });
@@ -671,14 +733,18 @@ if (deck) {
             const ok = await scAllowed(user.username, followers || 0);
             if (!ok) return null;
             const art = (item.artwork_url || user.avatar_url || "").replace("-large", "-t500x500");
-            return {
+            const release = String(item.release_date || item.display_date || "").slice(0, 10);
+            const candidate = {
               name: item.title,
               sub: `${user.username} · SoundCloud`,
               photo: art,
               source: "soundcloud",
               sourceId: String(item.id),
+              kind: "track",
+              release,
               meta: { artists: [user.username], features: [], producers: [], album: "", cover: art, url: item.permalink_url || "" },
             };
+            return passesNom(nom, candidate) ? candidate : null;
           })
         );
         return items.filter(Boolean);
@@ -696,7 +762,9 @@ if (deck) {
     if (!results.length) {
       const empty = document.createElement("p");
       empty.className = "modal-empty";
-      empty.textContent = `Ничего подходящего не найдено. Нужен ${kindLabels[nom]}.`;
+      if (nom === "album") empty.textContent = `${albumError}.`;
+      else if (releaseNoms.has(nom)) empty.textContent = `${yearError}.`;
+      else empty.textContent = `Ничего подходящего не найдено. Нужен ${kindLabels[nom]}.`;
       addResults.append(empty);
       return;
     }
@@ -732,6 +800,18 @@ if (deck) {
       add.textContent = "Выбрать";
 
       const pick = () => {
+        if (!passesNom(nom, item)) {
+          const warn = addResults.querySelector(".modal-empty");
+          const message = nom === "album" ? albumError : releaseNoms.has(nom) ? yearError : `Нужен ${kindLabels[nom]}`;
+          if (warn) warn.textContent = `${message}.`;
+          else {
+            const line = document.createElement("p");
+            line.className = "modal-empty";
+            line.textContent = `${message}.`;
+            addResults.append(line);
+          }
+          return;
+        }
         const list = custom[nom] || [];
         const key = `${item.source}:${item.sourceId}`;
         const exists = list.some((entry) => `${entry.source}:${entry.sourceId}` === key);
@@ -742,6 +822,10 @@ if (deck) {
             photo: item.photo,
             source: item.source,
             sourceId: item.sourceId,
+            release: item.release || "",
+            kind: item.kind || "",
+            albumType: item.albumType || "",
+            trackCount: item.trackCount,
             meta: item.meta,
           });
           custom[nom] = list.slice(0, 10);
@@ -813,13 +897,20 @@ if (deck) {
       const lineup = (featured && featured.lineups) || {};
       order.forEach((nom) => {
         const chosen = Array.isArray(lineup[nom]) && lineup[nom].length ? lineup[nom] : noms[nom] || [];
-        base[nom] = chosen.slice(0, 5).map((item) => ({
-          name: item.name,
-          sub: item.sub,
-          photo: item.photo,
-          source: item.source || "itunes",
-          sourceId: item.sourceId || item.name,
-        }));
+        base[nom] = chosen
+          .map((item) => ({
+            name: item.name,
+            sub: item.sub,
+            photo: item.photo,
+            source: item.source || "itunes",
+            sourceId: item.sourceId || item.name,
+            release: item.release || "",
+            kind: item.kind || "",
+            albumType: item.albumType || "",
+            trackCount: item.trackCount,
+          }))
+          .filter((item) => passesNom(nom, item))
+          .slice(0, 5);
       });
     });
 

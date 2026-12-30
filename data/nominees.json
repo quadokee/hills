@@ -18,7 +18,31 @@
           "producers": [],
           "album": "I AM 2",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-12-18",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 24
+      },
+      {
+        "name": "Разучимся плакать",
+        "sub": "Settlers",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/2a/87/872a87f9-7962-e333-cd0e-6dbb8fa73a8b/0.jpg/600x600bb.jpg",
+        "source": "itunes",
+        "sourceId": "6818086884",
+        "meta": {
+          "artists": [
+            "Settlers"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Разучимся плакать",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/2a/87/872a87f9-7962-e333-cd0e-6dbb8fa73a8b/0.jpg/600x600bb.jpg"
+        },
+        "release": "2026-10-16",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 8
       },
       {
         "name": "SUSPENSE",
@@ -34,23 +58,11 @@
           "producers": [],
           "album": "SUSPENSE",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.jpg"
-        }
-      },
-      {
-        "name": "Ртуть (REMIX PACK)",
-        "sub": "BEARWOLF",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/88/b8/0588b8f4-09a3-f990-1f76-6b0a202a9ace/0.jpg/600x600bb.jpg",
-        "source": "itunes",
-        "sourceId": "6839168115",
-        "meta": {
-          "artists": [
-            "BEARWOLF"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "Ртуть (REMIX PACK)",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/88/b8/0588b8f4-09a3-f990-1f76-6b0a202a9ace/0.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-12-10",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 16
       },
       {
         "name": "ЕДИНСТВЕННЫЙ РЭПЕР",
@@ -66,7 +78,11 @@
           "producers": [],
           "album": "ЕДИНСТВЕННЫЙ РЭПЕР",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/63/04/6963044f-bd34-8580-aabd-c5aba47dc22a/cover.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-07-31",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 12
       },
       {
         "name": "MIXTAPE",
@@ -82,7 +98,11 @@
           "producers": [],
           "album": "MIXTAPE",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2b/cc/01/2bcc0132-348a-98de-6a7b-d46f67e4ada4/cover.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-03-20",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 19
       },
       {
         "name": "CA$HEY",
@@ -98,7 +118,11 @@
           "producers": [],
           "album": "CA$HEY",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/a7/07/54a7070f-354d-e2f2-b095-8fe84112de61/cover.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-09-11",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 16
       },
       {
         "name": "UNHAPPY MEAL",
@@ -114,7 +138,11 @@
           "producers": [],
           "album": "UNHAPPY MEAL",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/4a/65/9a4a65bb-f1ae-4450-a02a-d673db21ecec/0.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-06-05",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 10
       },
       {
         "name": "Король",
@@ -130,7 +158,11 @@
           "producers": [],
           "album": "Король",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/30/fa/b3/30fab35f-2cf8-c8b1-c1da-eca8b91249c1/cover.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-12-24",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 18
       },
       {
         "name": "Илиада",
@@ -146,7 +178,11 @@
           "producers": [],
           "album": "Илиада",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/2b/e4/822be4dd-1178-8535-89e5-107f237c25de/cover.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-10-09",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 14
       },
       {
         "name": "CHAMPION SOUND",
@@ -162,7 +198,11 @@
           "producers": [],
           "album": "CHAMPION SOUND",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/3d/10/b93d10bf-cbae-919a-b1aa-678e9daec8fd/cover.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-08-14",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 10
       },
       {
         "name": "Баста/Гуф 2026",
@@ -178,7 +218,11 @@
           "producers": [],
           "album": "Баста/Гуф 2026",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/58/d4/ef/58d4efaa-ae02-03c0-1dd6-41dfc7a6075c/cover.png/600x600bb.jpg"
-        }
+        },
+        "release": "2026-04-17",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 14
       },
       {
         "name": "LTM",
@@ -194,7 +238,11 @@
           "producers": [],
           "album": "LTM",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/f6/30/b8f63075-b8f8-0367-c43f-7213dc9b74e4/cover.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-09-25",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 9
       }
     ],
     "track": [
@@ -213,7 +261,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-12-18",
+        "kind": "track"
       },
       {
         "name": "Лопата",
@@ -230,24 +280,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/19/41/cf194180-7bde-ee4b-e584-e42c167a2d99/cover.jpg/600x600bb.png",
           "url": ""
-        }
-      },
-      {
-        "name": "Весь этот мир",
-        "sub": "NEMIGA & Дорогой Дневник",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a4/d0/3d/a4d03d73-0666-f9ff-09fa-8f09c7641f87/cover.jpg/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6790790418",
-        "meta": {
-          "artists": [
-            "NEMIGA & Дорогой Дневник"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a4/d0/3d/a4d03d73-0666-f9ff-09fa-8f09c7641f87/cover.jpg/600x600bb.png",
-          "url": ""
-        }
+        },
+        "release": "2026-10-31",
+        "kind": "track"
       },
       {
         "name": "Нравишься",
@@ -264,58 +299,47 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9c/31/68/9c31681c-4f57-49a4-ad7a-d8f315290ad4/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-11-27",
+        "kind": "track"
       },
       {
-        "name": "Туча",
-        "sub": "Miyagi",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
+        "name": "Весь этот мир",
+        "sub": "NEMIGA & Дорогой Дневник",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a4/d0/3d/a4d03d73-0666-f9ff-09fa-8f09c7641f87/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6844327991",
+        "sourceId": "6790790418",
         "meta": {
           "artists": [
-            "Miyagi"
+            "NEMIGA & Дорогой Дневник"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a4/d0/3d/a4d03d73-0666-f9ff-09fa-8f09c7641f87/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-07-31",
+        "kind": "track"
       },
       {
-        "name": "С ДРУГОЙ СЕБЯ НЕ ВИЖУ",
-        "sub": "Ночной Маршрут",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/85/26/378526f8-81af-69b4-ac7a-dfdf24b99f8a/0.jpg/600x600bb.png",
+        "name": "Діджей",
+        "sub": "Alena Omargalieva",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/2d/d7/be2dd733-1e76-8fa3-0c1d-6e7a6c95fb1d/711641471929.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6839988332",
+        "sourceId": "6847076401",
         "meta": {
           "artists": [
-            "Ночной Маршрут"
+            "Alena Omargalieva"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/85/26/378526f8-81af-69b4-ac7a-dfdf24b99f8a/0.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/2d/d7/be2dd733-1e76-8fa3-0c1d-6e7a6c95fb1d/711641471929.jpg/600x600bb.png",
           "url": ""
-        }
-      },
-      {
-        "name": "Абракадабра",
-        "sub": "ToFik DJ",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/f9/e9/bdf9e950-5395-e1a5-01e4-2287e386dfbe/artwork.jpg/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6817855457",
-        "meta": {
-          "artists": [
-            "ToFik DJ"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/f9/e9/bdf9e950-5395-e1a5-01e4-2287e386dfbe/artwork.jpg/600x600bb.png",
-          "url": ""
-        }
+        },
+        "release": "2026-12-17",
+        "kind": "track"
       },
       {
         "name": "Феникс",
@@ -332,24 +356,85 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/16/fa/f3/16faf31d-ea7f-be83-cc25-64bcd83252b1/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-02-20",
+        "kind": "track"
       },
       {
-        "name": "ПАРАЛЕЛЬНІ",
-        "sub": "DOROFEEVA & Volodymyr Dantes",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/68/34/2a68342f-7dd3-55cd-e88a-a74422915645/820233971676.jpg/600x600bb.png",
+        "name": "Светлое чувство",
+        "sub": "Settlers",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/30/75/8f/30758f37-14bd-dbf0-a753-94c660ffb07b/0.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6841436691",
+        "sourceId": "1882675594",
         "meta": {
           "artists": [
-            "DOROFEEVA & Volodymyr Dantes"
+            "Settlers"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/68/34/2a68342f-7dd3-55cd-e88a-a74422915645/820233971676.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/30/75/8f/30758f37-14bd-dbf0-a753-94c660ffb07b/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-03-13",
+        "kind": "track"
+      },
+      {
+        "name": "Туча",
+        "sub": "Miyagi",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6844327991",
+        "meta": {
+          "artists": [
+            "Miyagi"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-12-10",
+        "kind": "track"
+      },
+      {
+        "name": "С ДРУГОЙ СЕБЯ НЕ ВИЖУ",
+        "sub": "Ночной Маршрут",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/85/26/378526f8-81af-69b4-ac7a-dfdf24b99f8a/0.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6839988332",
+        "meta": {
+          "artists": [
+            "Ночной Маршрут"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/85/26/378526f8-81af-69b4-ac7a-dfdf24b99f8a/0.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-12-12",
+        "kind": "track"
+      },
+      {
+        "name": "Метелики",
+        "sub": "Тайсон54",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/38/0f/f8/380ff80c-da77-855b-2b5e-3646afca1fed/859760617740_cover.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6851378903",
+        "meta": {
+          "artists": [
+            "Тайсон54"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/38/0f/f8/380ff80c-da77-855b-2b5e-3646afca1fed/859760617740_cover.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-12-27",
+        "kind": "track"
       },
       {
         "name": "Dead Body",
@@ -366,41 +451,66 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/4a/e4/104ae490-55cb-cb1f-a297-b6e306da203e/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-12-11",
+        "kind": "track"
       },
       {
-        "name": "Дай же мені цей ритм (TEMRA Remix)",
-        "sub": "DNK",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/70/e0/d870e07b-fe1c-a947-0154-b554cd2829e9/artwork.jpg/600x600bb.png",
+        "name": "Танец перед зеркалом",
+        "sub": "In-Yan",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/54/e5/4054e5fe-38d0-5c3c-6412-f9bd8edc59f1/cover.png/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6836570870",
+        "sourceId": "6850263721",
         "meta": {
           "artists": [
-            "DNK"
+            "In-Yan"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/70/e0/d870e07b-fe1c-a947-0154-b554cd2829e9/artwork.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/54/e5/4054e5fe-38d0-5c3c-6412-f9bd8edc59f1/cover.png/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-12-29",
+        "kind": "track"
       },
       {
-        "name": "Весь этот мир (IZOTOV & gotlucky Day Zero Remix)",
-        "sub": "NEMIGA & Дорогой Дневник",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/e9/e3/8ee9e3ca-ea25-6f3c-e8e9-676cb14cea67/cover.png/600x600bb.png",
+        "name": "Шадэ",
+        "sub": "By Индия, Xcho & МОТ",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/bb/9a/53bb9a92-fc7e-e6c5-68d2-25f3701f7ed7/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6848622113",
+        "sourceId": "6766252279",
         "meta": {
           "artists": [
-            "NEMIGA & Дорогой Дневник"
+            "By Индия, Xcho & МОТ"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/e9/e3/8ee9e3ca-ea25-6f3c-e8e9-676cb14cea67/cover.png/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/bb/9a/53bb9a92-fc7e-e6c5-68d2-25f3701f7ed7/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-05-08",
+        "kind": "track"
+      },
+      {
+        "name": "Тону",
+        "sub": "HOLLYFLAME",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/2e/28/812e2827-3153-778e-e04f-4811e4df6494/0.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "1873935806",
+        "meta": {
+          "artists": [
+            "HOLLYFLAME"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/2e/28/812e2827-3153-778e-e04f-4811e4df6494/0.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-02-06",
+        "kind": "track"
       },
       {
         "name": "Ты не бойся ночи",
@@ -417,75 +527,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/cc/d6/cbccd600-646a-6b6e-8c20-c2b0c7a03c94/0.jpg/600x600bb.png",
           "url": ""
-        }
-      },
-      {
-        "name": "Червоний мак",
-        "sub": "SKYLERR & kavabanga Depo kolibri",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/62/a1/51/62a15153-23df-3e38-fc45-22e62451adf8/885288730043.jpg/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6815618072",
-        "meta": {
-          "artists": [
-            "SKYLERR & kavabanga Depo kolibri"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/62/a1/51/62a15153-23df-3e38-fc45-22e62451adf8/885288730043.jpg/600x600bb.png",
-          "url": ""
-        }
-      },
-      {
-        "name": "Земляк",
-        "sub": "Koss & ПЛУТТО",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/8c/34/438c34f5-d859-bb13-c99c-0468296db210/cover.jpg/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6807444951",
-        "meta": {
-          "artists": [
-            "Koss & ПЛУТТО"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/8c/34/438c34f5-d859-bb13-c99c-0468296db210/cover.jpg/600x600bb.png",
-          "url": ""
-        }
-      },
-      {
-        "name": "Украсть тебя",
-        "sub": "МАЯК X",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/04/d8/b704d867-11ec-0252-a5ea-62f16b6121fd/cover.jpg/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6820477982",
-        "meta": {
-          "artists": [
-            "МАЯК X"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/04/d8/b704d867-11ec-0252-a5ea-62f16b6121fd/cover.jpg/600x600bb.png",
-          "url": ""
-        }
-      },
-      {
-        "name": "ЭКСПОНАТ",
-        "sub": "MIA BOYKA",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/22/c2/ae22c281-b7ea-a5d8-5c44-4e034f143faf/0.jpg/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6768974712",
-        "meta": {
-          "artists": [
-            "MIA BOYKA"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/22/c2/ae22c281-b7ea-a5d8-5c44-4e034f143faf/0.jpg/600x600bb.png",
-          "url": ""
-        }
+        },
+        "release": "2026-04-15",
+        "kind": "track"
       },
       {
         "name": "Цыганка нагадала",
@@ -502,7 +546,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/17/ee/b3/17eeb365-b4c3-8afc-f1fe-721ca41a32e1/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-01-30",
+        "kind": "track"
       },
       {
         "name": "Моя Сирин",
@@ -519,7 +565,28 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/d1/f3/52d1f31d-55b7-da5a-da94-d49769909ee6/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-10-23",
+        "kind": "track"
+      },
+      {
+        "name": "Земляк",
+        "sub": "Koss & ПЛУТТО",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/8c/34/438c34f5-d859-bb13-c99c-0468296db210/cover.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6807444951",
+        "meta": {
+          "artists": [
+            "Koss & ПЛУТТО"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/8c/34/438c34f5-d859-bb13-c99c-0468296db210/cover.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-09-11",
+        "kind": "track"
       },
       {
         "name": "Посмотри на меня",
@@ -536,81 +603,111 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/0d/1d/d80d1d44-8fb3-9140-25e8-3d62b3576118/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-09-25",
+        "kind": "track"
       },
       {
-        "name": "Тихо",
-        "sub": "Ostap Drivko",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/75/50/5c7550c4-7ab8-63d1-0780-6b92a8073897/711641568124.jpg/600x600bb.png",
+        "name": "Украсть тебя",
+        "sub": "МАЯК X",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/04/d8/b704d867-11ec-0252-a5ea-62f16b6121fd/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6847276877",
+        "sourceId": "6820477982",
         "meta": {
           "artists": [
-            "Ostap Drivko"
+            "МАЯК X"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/75/50/5c7550c4-7ab8-63d1-0780-6b92a8073897/711641568124.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/04/d8/b704d867-11ec-0252-a5ea-62f16b6121fd/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-10-08",
+        "kind": "track"
       },
       {
-        "name": "Давай ловить момент 2.0",
-        "sub": "SUNOV",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/7d/2c/3e7d2cde-b02a-d4fb-0ac6-0058c26f2b83/cover.jpg/600x600bb.png",
+        "name": "ЭКСПОНАТ",
+        "sub": "MIA BOYKA",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/22/c2/ae22c281-b7ea-a5d8-5c44-4e034f143faf/0.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6812791897",
+        "sourceId": "6768974712",
         "meta": {
           "artists": [
-            "SUNOV"
+            "MIA BOYKA"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/7d/2c/3e7d2cde-b02a-d4fb-0ac6-0058c26f2b83/cover.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/22/c2/ae22c281-b7ea-a5d8-5c44-4e034f143faf/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-05-15",
+        "kind": "track"
       },
       {
-        "name": "Під одним сонцем",
-        "sub": "KLER",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/e9/a5/9be9a5ae-e1d4-7ecd-daba-52dd9a6fec08/cover.jpg/600x600bb.png",
+        "name": "Абракадабра",
+        "sub": "ToFik DJ",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/f9/e9/bdf9e950-5395-e1a5-01e4-2287e386dfbe/artwork.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6819305349",
+        "sourceId": "6817855457",
         "meta": {
           "artists": [
-            "KLER"
+            "ToFik DJ"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/e9/a5/9be9a5ae-e1d4-7ecd-daba-52dd9a6fec08/cover.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/f9/e9/bdf9e950-5395-e1a5-01e4-2287e386dfbe/artwork.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-09-24",
+        "kind": "track"
       },
       {
-        "name": "15 (feat. Endshpil & MATRANG)",
-        "sub": "Miyagi",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
+        "name": "ПАРАЛЕЛЬНІ",
+        "sub": "DOROFEEVA & Volodymyr Dantes",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/68/34/2a68342f-7dd3-55cd-e88a-a74422915645/820233971676.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6844329379",
+        "sourceId": "6841436691",
         "meta": {
           "artists": [
-            "Miyagi"
+            "DOROFEEVA & Volodymyr Dantes"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/68/34/2a68342f-7dd3-55cd-e88a-a74422915645/820233971676.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-12-10",
+        "kind": "track"
+      },
+      {
+        "name": "Червоний мак",
+        "sub": "SKYLERR & kavabanga Depo kolibri",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/62/a1/51/62a15153-23df-3e38-fc45-22e62451adf8/885288730043.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6815618072",
+        "meta": {
+          "artists": [
+            "SKYLERR & kavabanga Depo kolibri"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/62/a1/51/62a15153-23df-3e38-fc45-22e62451adf8/885288730043.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-09-29",
+        "kind": "track"
       }
     ],
     "beat": [
       {
         "name": "Слава Марлоу",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3c/7b/b2/3c7bb28c-fd30-12ac-ea5d-7d053e7d6256/3616553083826.jpg/600x600bb.jpg",
         "source": "itunes",
         "sourceId": "Слава Марлоу",
@@ -629,6 +726,7 @@
       {
         "name": "Sqweezey",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/4e825b7f576e3499380fd6c54fcb6bfa/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Sqweezey",
@@ -647,6 +745,7 @@
       {
         "name": "Muzza",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/a61fb2d8f318ea61c1f50290a71bdb1f/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Muzza",
@@ -665,6 +764,7 @@
       {
         "name": "Young God",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/b754841d1eebff32aa04c5c0bd8aa5d1/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Young God",
@@ -683,6 +783,7 @@
       {
         "name": "FrozenGangBeatz",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/89e5882edc444a067b2cb01ba90c34a8/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "FrozenGangBeatz",
@@ -701,6 +802,7 @@
       {
         "name": "Aarne",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/3c6369646ee72bb4c9bb678533a2b930/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Aarne",
@@ -721,6 +823,7 @@
       {
         "name": "Слава Марлоу",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3c/7b/b2/3c7bb28c-fd30-12ac-ea5d-7d053e7d6256/3616553083826.jpg/600x600bb.jpg",
         "source": "itunes",
         "sourceId": "Слава Марлоу",
@@ -739,6 +842,7 @@
       {
         "name": "Sqweezey",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/4e825b7f576e3499380fd6c54fcb6bfa/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Sqweezey",
@@ -757,6 +861,7 @@
       {
         "name": "Muzza",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/a61fb2d8f318ea61c1f50290a71bdb1f/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Muzza",
@@ -775,6 +880,7 @@
       {
         "name": "Young God",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/b754841d1eebff32aa04c5c0bd8aa5d1/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Young God",
@@ -793,6 +899,7 @@
       {
         "name": "FrozenGangBeatz",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/89e5882edc444a067b2cb01ba90c34a8/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "FrozenGangBeatz",
@@ -811,6 +918,7 @@
       {
         "name": "Aarne",
         "sub": "RU · production",
+        "kind": "artist",
         "photo": "https://cdn-images.dzcdn.net/images/artist/3c6369646ee72bb4c9bb678533a2b930/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
         "sourceId": "Aarne",
@@ -842,7 +950,27 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/89283acd5934ab56aa3ee8e0c1d5b586/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2026-12-11",
+        "kind": "artist"
+      },
+      {
+        "name": "Котэкан",
+        "sub": "дебют 2026",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/87/b4/1087b47f-31a5-5466-b8a7-47fe154c4500/cover.jpg/600x600bb.jpg",
+        "source": "itunes",
+        "sourceId": "6830884306",
+        "meta": {
+          "artists": [
+            "Котэкан"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/87/b4/1087b47f-31a5-5466-b8a7-47fe154c4500/cover.jpg/600x600bb.jpg"
+        },
+        "release": "2026-11-13",
+        "kind": "artist"
       },
       {
         "name": "eneshka soul",
@@ -858,7 +986,9 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/b231f1b6846e64e90c4d3380671e7a8b/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2026-10-16",
+        "kind": "artist"
       },
       {
         "name": "ToFik DJ",
@@ -874,23 +1004,9 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/f76775baaebf281fa308e18ba28a5732/1000x1000-000000-80-0-0.jpg"
-        }
-      },
-      {
-        "name": "Runatu",
-        "sub": "дебют 2026",
-        "photo": "https://cdn-images.dzcdn.net/images/artist/1074265bbd51cfde777b394e86c5f19d/1000x1000-000000-80-0-0.jpg",
-        "source": "itunes",
-        "sourceId": "1896518937",
-        "meta": {
-          "artists": [
-            "Runatu"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://cdn-images.dzcdn.net/images/artist/1074265bbd51cfde777b394e86c5f19d/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2026-09-24",
+        "kind": "artist"
       },
       {
         "name": "Чёрный капитал & Елена Народная",
@@ -906,7 +1022,9 @@
           "producers": [],
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/13/ba/99/13ba99cb-1aa9-d3da-46c1-a6a363b40b40/0.jpg/600x600bb.jpg"
-        }
+        },
+        "release": "2026-02-11",
+        "kind": "artist"
       },
       {
         "name": "SUNOV",
@@ -922,23 +1040,27 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/aa17bc82f0c80c1996e4001b2d89d7ff/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2026-02-06",
+        "kind": "artist"
       },
       {
-        "name": "Маша Деткина",
+        "name": "Тайсон54",
         "sub": "дебют 2026",
-        "photo": "https://cdn-images.dzcdn.net/images/artist/aa966934368a4d14f2f952ddfda9e063/1000x1000-000000-80-0-0.jpg",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/70ab4dda982294b5d0a7e76098511d81/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1869586959",
+        "sourceId": "1832183804",
         "meta": {
           "artists": [
-            "Маша Деткина"
+            "Тайсон54"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://cdn-images.dzcdn.net/images/artist/aa966934368a4d14f2f952ddfda9e063/1000x1000-000000-80-0-0.jpg"
-        }
+          "cover": "https://cdn-images.dzcdn.net/images/artist/70ab4dda982294b5d0a7e76098511d81/1000x1000-000000-80-0-0.jpg"
+        },
+        "release": "2026-01-13",
+        "kind": "artist"
       },
       {
         "name": "Ruslan.neiro",
@@ -954,23 +1076,9 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/1da21564979e44d019e497c7cb84cc33/1000x1000-000000-80-0-0.jpg"
-        }
-      },
-      {
-        "name": "Irena Berti",
-        "sub": "дебют 2025",
-        "photo": "https://cdn-images.dzcdn.net/images/artist/d661a86c2646520a6437fa631b27a2a2/1000x1000-000000-80-0-0.jpg",
-        "source": "itunes",
-        "sourceId": "1862206038",
-        "meta": {
-          "artists": [
-            "Irena Berti"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "",
-          "cover": "https://cdn-images.dzcdn.net/images/artist/d661a86c2646520a6437fa631b27a2a2/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2025-12-26",
+        "kind": "artist"
       },
       {
         "name": "МАЯК X",
@@ -986,7 +1094,9 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/00ba9e36fb230e7403ee50a83fbd9fb6/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2025-12-18",
+        "kind": "artist"
       },
       {
         "name": "Ночной Маршрут",
@@ -1002,7 +1112,9 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/2c3a7f98991f2c2af0208b1c4317c3bc/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2025-11-28",
+        "kind": "artist"
       },
       {
         "name": "ENZRO",
@@ -1018,43 +1130,68 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/d3feda6101f24cda7e9dddeefe651d65/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "release": "2025-07-01",
+        "kind": "artist"
       }
     ],
     "hype": [
       {
-        "name": "Дай же мені цей ритм (TEMRA Remix)",
-        "sub": "DNK",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/70/e0/d870e07b-fe1c-a947-0154-b554cd2829e9/artwork.jpg/600x600bb.png",
+        "name": "Dead Body",
+        "sub": "Денис Дубовик",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/4a/e4/104ae490-55cb-cb1f-a297-b6e306da203e/0.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6836570870",
+        "sourceId": "6843157922",
         "meta": {
           "artists": [
-            "DNK"
+            "Денис Дубовик"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/70/e0/d870e07b-fe1c-a947-0154-b554cd2829e9/artwork.jpg/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/4a/e4/104ae490-55cb-cb1f-a297-b6e306da203e/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-12-11",
+        "kind": "track"
       },
       {
-        "name": "Весь этот мир (IZOTOV & gotlucky Day Zero Remix)",
-        "sub": "NEMIGA & Дорогой Дневник",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/e9/e3/8ee9e3ca-ea25-6f3c-e8e9-676cb14cea67/cover.png/600x600bb.png",
+        "name": "Шадэ",
+        "sub": "By Индия, Xcho & МОТ",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/bb/9a/53bb9a92-fc7e-e6c5-68d2-25f3701f7ed7/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6848622113",
+        "sourceId": "6766252279",
         "meta": {
           "artists": [
-            "NEMIGA & Дорогой Дневник"
+            "By Индия, Xcho & МОТ"
           ],
           "features": [],
           "producers": [],
           "album": "",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/e9/e3/8ee9e3ca-ea25-6f3c-e8e9-676cb14cea67/cover.png/600x600bb.png",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/bb/9a/53bb9a92-fc7e-e6c5-68d2-25f3701f7ed7/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-05-08",
+        "kind": "track"
+      },
+      {
+        "name": "Тону",
+        "sub": "HOLLYFLAME",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/2e/28/812e2827-3153-778e-e04f-4811e4df6494/0.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "1873935806",
+        "meta": {
+          "artists": [
+            "HOLLYFLAME"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/2e/28/812e2827-3153-778e-e04f-4811e4df6494/0.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-02-06",
+        "kind": "track"
       },
       {
         "name": "Ты не бойся ночи",
@@ -1071,7 +1208,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/cc/d6/cbccd600-646a-6b6e-8c20-c2b0c7a03c94/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-04-15",
+        "kind": "track"
       },
       {
         "name": "Земляк",
@@ -1088,7 +1227,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/8c/34/438c34f5-d859-bb13-c99c-0468296db210/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-09-11",
+        "kind": "track"
       },
       {
         "name": "Украсть тебя",
@@ -1105,7 +1246,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/04/d8/b704d867-11ec-0252-a5ea-62f16b6121fd/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-10-08",
+        "kind": "track"
       },
       {
         "name": "ЭКСПОНАТ",
@@ -1122,7 +1265,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/22/c2/ae22c281-b7ea-a5d8-5c44-4e034f143faf/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-05-15",
+        "kind": "track"
       },
       {
         "name": "Давай ловить момент 2.0",
@@ -1139,7 +1284,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/7d/2c/3e7d2cde-b02a-d4fb-0ac6-0058c26f2b83/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-08-28",
+        "kind": "track"
       },
       {
         "name": "15 (feat. Endshpil & MATRANG)",
@@ -1156,7 +1303,28 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-12-10",
+        "kind": "track"
+      },
+      {
+        "name": "Ты не бойся ночи",
+        "sub": "Дима Билан & Тося Чайкина",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/c8/7b/83c87b76-e10b-7c49-0299-6fa318a3b221/0.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6825343298",
+        "meta": {
+          "artists": [
+            "Дима Билан & Тося Чайкина"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/83/c8/7b/83c87b76-e10b-7c49-0299-6fa318a3b221/0.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-10-23",
+        "kind": "track"
       },
       {
         "name": "Давай ловить момент",
@@ -1173,7 +1341,9 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ac/39/b7/ac39b7bb-dec4-a806-fc03-279439ddc963/cover.png/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-08-07",
+        "kind": "track"
       },
       {
         "name": "KARMA",
@@ -1190,7 +1360,28 @@
           "album": "",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/7d/ca/8d7dca44-f2fd-b83a-3be9-bb579112fe28/0.jpg/600x600bb.png",
           "url": ""
-        }
+        },
+        "release": "2026-04-24",
+        "kind": "track"
+      },
+      {
+        "name": "Сделай море",
+        "sub": "SISENIN",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/19/44/4c/19444c91-f0c7-a1e3-6632-6e07dd9f551f/7422537122100.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6791706149",
+        "meta": {
+          "artists": [
+            "SISENIN"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/19/44/4c/19444c91-f0c7-a1e3-6632-6e07dd9f551f/7422537122100.jpg/600x600bb.png",
+          "url": ""
+        },
+        "release": "2026-07-24",
+        "kind": "track"
       }
     ],
     "streamer": [
@@ -1209,7 +1400,9 @@
           "album": "Кондиции (Слэй Кинг)",
           "cover": "https://cdn-images.dzcdn.net/images/cover/5dcc1eb90428825b4051947731c95036/1000x1000-000000-80-0-0.jpg",
           "released": "2026-03-13"
-        }
+        },
+        "release": "2026-03-13",
+        "kind": "track"
       },
       {
         "name": "Кентавр",
@@ -1226,7 +1419,9 @@
           "album": "Кентавр",
           "cover": "https://cdn-images.dzcdn.net/images/cover/a92904e5c867fac0e05b3a196a18289a/1000x1000-000000-80-0-0.jpg",
           "released": "2026-08-12"
-        }
+        },
+        "release": "2026-08-12",
+        "kind": "track"
       },
       {
         "name": "Game",
@@ -1243,7 +1438,9 @@
           "album": "Game",
           "cover": "https://cdn-images.dzcdn.net/images/cover/a2acd29552d4726dee6e60e9ba09dc0e/1000x1000-000000-80-0-0.jpg",
           "released": "2026-09-09"
-        }
+        },
+        "release": "2026-09-09",
+        "kind": "track"
       },
       {
         "name": "Русский Канье",
@@ -1260,7 +1457,9 @@
           "album": "Русский Канье",
           "cover": "https://cdn-images.dzcdn.net/images/cover/984f30e29be1e25db2473dcc6dc3b539/1000x1000-000000-80-0-0.jpg",
           "released": "2026-11-16"
-        }
+        },
+        "release": "2026-11-16",
+        "kind": "track"
       },
       {
         "name": "Завоз",
@@ -1277,7 +1476,9 @@
           "album": "Завоз - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/ad/38/cdad382a-563f-60a6-6eed-81e527a22aeb/cover.png/600x600bb.jpg",
           "released": "2026-10-20"
-        }
+        },
+        "release": "2026-10-20",
+        "kind": "track"
       },
       {
         "name": "Не Фурри",
@@ -1294,7 +1495,9 @@
           "album": "Не Фурри",
           "cover": "https://cdn-images.dzcdn.net/images/cover/e64939d35895d8c8bc4ec7fa8afd977d/1000x1000-000000-80-0-0.jpg",
           "released": "2026-04-09"
-        }
+        },
+        "release": "2026-04-09",
+        "kind": "track"
       },
       {
         "name": "Оушен",
@@ -1311,7 +1514,9 @@
           "album": "Оушен",
           "cover": "https://cdn-images.dzcdn.net/images/cover/39b92c8a008f74c3fa0e61d5ff7c6ce8/1000x1000-000000-80-0-0.jpg",
           "released": "2026-04-19"
-        }
+        },
+        "release": "2026-04-19",
+        "kind": "track"
       }
     ],
     "underground": [
@@ -1329,7 +1534,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/174190c3cdc897368a8fa6eaede24cc2/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "madk1d",
@@ -1345,7 +1551,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/9d710ff7ef2045519a0b1835966e684c/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Овсянкин",
@@ -1361,7 +1568,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/9f6854b50d81f5748bb628feef42731d/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "ЗАМАЙ",
@@ -1377,7 +1585,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/576cf6c459a9fee2c58566c9e7d1d3dd/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Полка",
@@ -1393,7 +1602,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/c16f99cc12c91e48abf7bb969025c258/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Кишлак",
@@ -1409,7 +1619,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/96673c36f8cb8f4711ea55eaf2bc712c/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Слава КПСС",
@@ -1425,7 +1636,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/4c7ec8f0db4bfb6a554f8c6928922ee0/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "LIL KRYSTALLL",
@@ -1441,7 +1653,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/6a70c1e098790953db24fe39c732ef0c/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       }
     ],
     "oldschool": [
@@ -1459,7 +1672,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/bfcd4de0ab40dad05290b9d949e88662/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Кровосток",
@@ -1475,7 +1689,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/940fc2e5f4178b3da04f2824ef9250dd/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "АК-47",
@@ -1491,7 +1706,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/27d5a3d0bee940004148ba1efaa47a11/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "CENTR",
@@ -1507,7 +1723,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/1752980d0a37b7ccb740941156f2d2fd/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Триада",
@@ -1523,7 +1740,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/d76e8b27bd5477c1c7c4e80ff4816ff9/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Смоки Мо",
@@ -1539,7 +1757,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/023eb17c1e9157d59e97a5bf35b8bd18/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Каста",
@@ -1555,7 +1774,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/73268014e333903f4957948f70ccaae3/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Типси Тип",
@@ -1571,7 +1791,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/a07773f7a5b16c99ca982cb0a3c7e3df/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Рем Дигга",
@@ -1587,7 +1808,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/350fdec522b0811d403a813ae404fb15/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Хамиль",
@@ -1603,7 +1825,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/b11a6a451e477f9f80bc1c0a08087a92/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Murovei",
@@ -1619,7 +1842,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/975fd02849cbb19d4fca33a0f79f5479/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Крип-А-Крип",
@@ -1635,7 +1859,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/91eefeeec68f954c181d539b019fe89c/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       },
       {
         "name": "Гуф",
@@ -1651,7 +1876,8 @@
           "producers": [],
           "album": "",
           "cover": "https://cdn-images.dzcdn.net/images/artist/558b51e014af6930fb6012f65223a345/1000x1000-000000-80-0-0.jpg"
-        }
+        },
+        "kind": "artist"
       }
     ],
     "favorite": [
@@ -1670,7 +1896,9 @@
           "album": "Петербург - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/47/14/05/471405de-eaac-2aec-7572-bd2dc493ad69/cover.jpg/600x600bb.jpg",
           "released": "2021-11-09"
-        }
+        },
+        "release": "2021-11-09",
+        "kind": "track"
       },
       {
         "name": "ОРГАНИЗАЦИЯ",
@@ -1687,7 +1915,9 @@
           "album": "ОРГАНИЗАЦИЯ - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/90/8c/72/908c72b8-2c3b-eead-8e14-e238d51c6f4a/0.jpg/600x600bb.jpg",
           "released": "2021-11-08"
-        }
+        },
+        "release": "2021-11-08",
+        "kind": "track"
       },
       {
         "name": "Ветром Снегом Зноем",
@@ -1704,7 +1934,9 @@
           "album": "Партизан",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/6c/74/4e6c74c3-ad2c-be47-0e74-01872d779e5e/cover.jpg/600x600bb.jpg",
           "released": "2025-11-28"
-        }
+        },
+        "release": "2025-11-28",
+        "kind": "track"
       },
       {
         "name": "Патрон",
@@ -1721,7 +1953,9 @@
           "album": "Патрон - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/59/9e/e5/599ee567-8bb5-95c6-fc11-318a4b5d41f9/cover.jpg/600x600bb.jpg",
           "released": "2021-04-02"
-        }
+        },
+        "release": "2021-04-02",
+        "kind": "track"
       },
       {
         "name": "Нас укроет ночь",
@@ -1738,7 +1972,9 @@
           "album": "I AM 2",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg",
           "released": "2026-12-18"
-        }
+        },
+        "release": "2026-12-18",
+        "kind": "track"
       },
       {
         "name": "Supersonic",
@@ -1755,7 +1991,9 @@
           "album": "PEEKABOO",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3d/68/c7/3d68c740-a0d2-e3ec-1598-e7796fe66085/cover.jpg/600x600bb.jpg",
           "released": "2024-06-28"
-        }
+        },
+        "release": "2024-06-28",
+        "kind": "track"
       },
       {
         "name": "OUTRO",
@@ -1772,7 +2010,9 @@
           "album": "QUAZIMODO",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4d/fb/73/4dfb7361-e3a8-189e-07fc-9e81e8dc9a73/cover.jpg/600x600bb.jpg",
           "released": "2024-07-19"
-        }
+        },
+        "release": "2024-07-19",
+        "kind": "track"
       },
       {
         "name": "Шиншиллы",
@@ -1789,7 +2029,9 @@
           "album": "Судный день",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2e/63/0f/2e630f76-f669-dfdf-6979-f8b8a157ebd1/0.jpg/600x600bb.jpg",
           "released": "2025-11-28"
-        }
+        },
+        "release": "2025-11-28",
+        "kind": "track"
       },
       {
         "name": "Случайна",
@@ -1806,7 +2048,9 @@
           "album": "Опиаты Круг",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/c9/4a/90c94af7-2b0d-3339-30e0-dca7d91cebf3/cover.jpg/600x600bb.jpg",
           "released": "2019-10-28"
-        }
+        },
+        "release": "2019-10-28",
+        "kind": "track"
       },
       {
         "name": "На заре",
@@ -1823,7 +2067,9 @@
           "album": "На заре - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/27/7a/42277ae9-43e3-5091-b48b-d371c1f010ea/cover.jpg/600x600bb.jpg",
           "released": "2019-10-01"
-        }
+        },
+        "release": "2019-10-01",
+        "kind": "track"
       },
       {
         "name": "Дисконнект",
@@ -1840,7 +2086,9 @@
           "album": "Дисконнект - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/53/83/815383a9-45c0-1acb-3280-b0a542cc15af/0.jpg/600x600bb.jpg",
           "released": "2016-09-14"
-        }
+        },
+        "release": "2016-09-14",
+        "kind": "track"
       },
       {
         "name": "БАНК",
@@ -1857,7 +2105,9 @@
           "album": "БАНК - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/fb/0b/a6fb0bd5-b48d-6ef4-9e82-c3742156e061/cover.jpg/600x600bb.jpg",
           "released": "2025-10-17"
-        }
+        },
+        "release": "2025-10-17",
+        "kind": "track"
       },
       {
         "name": "ЗА ДЕНЬГИ ДА",
@@ -1874,7 +2124,9 @@
           "album": "ЗА ДЕНЬГИ ДА - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/fa/4b/f4/fa4bf460-52b5-e3b7-acf1-a7babfdf44ff/cover.jpg/600x600bb.jpg",
           "released": "2022-11-25"
-        }
+        },
+        "release": "2022-11-25",
+        "kind": "track"
       },
       {
         "name": "Контракт",
@@ -1891,7 +2143,9 @@
           "album": "Контракт - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1b/b5/9f/1bb59fd7-5af7-72f8-b5c7-e8a8c42234e2/cover.jpg/600x600bb.jpg",
           "released": "2021-03-12"
-        }
+        },
+        "release": "2021-03-12",
+        "kind": "track"
       },
       {
         "name": "Проснулся В Темноте",
@@ -1908,7 +2162,9 @@
           "album": "Одиночная Психическая Атака",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/09/81/4a/09814a1a-440a-098a-4bad-6ccc9923ec35/cover.jpg/600x600bb.jpg",
           "released": "2019-11-08"
-        }
+        },
+        "release": "2019-11-08",
+        "kind": "track"
       },
       {
         "name": "Friendly Fire",
@@ -1925,7 +2181,9 @@
           "album": "OLD BLOOD",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/4c/51/cb/4c51cb4f-b086-c5e6-0abe-1a882f0b10aa/190295212063.jpg/600x600bb.jpg",
           "released": "2020-05-29"
-        }
+        },
+        "release": "2020-05-29",
+        "kind": "track"
       },
       {
         "name": "Зачарованная",
@@ -1942,7 +2200,9 @@
           "album": "Зачарованная - Single",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/6e/99/ba6e9990-9f0b-cb8a-b4d5-ce015d969c9a/cover.jpg/600x600bb.jpg",
           "released": "2025-05-23"
-        }
+        },
+        "release": "2025-05-23",
+        "kind": "track"
       }
     ]
   }

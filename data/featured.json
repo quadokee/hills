@@ -6,35 +6,33 @@
         "sub": "MACAN",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "6847547122"
-      },
-      {
-        "name": "SUSPENSE",
-        "sub": "Miyagi",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.jpg",
-        "source": "itunes",
-        "sourceId": "6844327985"
-      },
-      {
-        "name": "Ртуть (REMIX PACK)",
-        "sub": "BEARWOLF",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/88/b8/0588b8f4-09a3-f990-1f76-6b0a202a9ace/0.jpg/600x600bb.jpg",
-        "source": "itunes",
-        "sourceId": "6839168115"
+        "sourceId": "6847547122",
+        "release": "2026-12-18",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 24
       },
       {
         "name": "ЕДИНСТВЕННЫЙ РЭПЕР",
         "sub": "Слава КПСС",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/63/04/6963044f-bd34-8580-aabd-c5aba47dc22a/cover.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "6791961339"
+        "sourceId": "6791961339",
+        "release": "2026-07-31",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 12
       },
       {
         "name": "MIXTAPE",
         "sub": "Big Baby Tape",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2b/cc/01/2bcc0132-348a-98de-6a7b-d46f67e4ada4/cover.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "1884898864"
+        "sourceId": "1884898864",
+        "release": "2026-03-20",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 19
       }
     ],
     "favorite": [
@@ -43,35 +41,50 @@
         "sub": "M'Dee & Скриптонит · Петербург - Single",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/47/14/05/471405de-eaac-2aec-7572-bd2dc493ad69/cover.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "1592214703"
+        "sourceId": "1592214703",
+        "release": "2021-11-09",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "ОРГАНИЗАЦИЯ",
         "sub": "Oxxxymiron · ОРГАНИЗАЦИЯ - Single",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/90/8c/72/908c72b8-2c3b-eead-8e14-e238d51c6f4a/0.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "1696261528"
+        "sourceId": "1696261528",
+        "release": "2021-11-08",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Ветром Снегом Зноем",
         "sub": "Хаски · Партизан",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/6c/74/4e6c74c3-ad2c-be47-0e74-01872d779e5e/cover.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "1856227469"
+        "sourceId": "1856227469",
+        "release": "2025-11-28",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Патрон",
         "sub": "Miyagi & Andy Panda · Патрон - Single",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/59/9e/e5/599ee567-8bb5-95c6-fc11-318a4b5d41f9/cover.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "1560672743"
+        "sourceId": "1560672743",
+        "release": "2021-04-02",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Нас укроет ночь",
         "sub": "MACAN & Kiliana · I AM 2",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "6847547351"
+        "sourceId": "6847547351",
+        "release": "2026-12-18",
+        "kind": "track",
+        "albumType": ""
       }
     ],
     "track": [
@@ -80,35 +93,50 @@
         "sub": "MACAN & Kiliana",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6847547351"
+        "sourceId": "6847547351",
+        "release": "2026-12-18",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Лопата",
         "sub": "Ruslan.neiro",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/19/41/cf194180-7bde-ee4b-e584-e42c167a2d99/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6828893381"
+        "sourceId": "6828893381",
+        "release": "2026-10-31",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Весь этот мир",
         "sub": "NEMIGA & Дорогой Дневник",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a4/d0/3d/a4d03d73-0666-f9ff-09fa-8f09c7641f87/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6790790418"
+        "sourceId": "6790790418",
+        "release": "2026-07-31",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Нравишься",
         "sub": "Чёрный капитал & Елена Народная",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9c/31/68/9c31681c-4f57-49a4-ad7a-d8f315290ad4/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6845601369"
+        "sourceId": "6845601369",
+        "release": "2026-11-27",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Туча",
         "sub": "Miyagi",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6844327991"
+        "sourceId": "6844327991",
+        "release": "2026-12-10",
+        "kind": "track",
+        "albumType": ""
       }
     ],
     "beat": [
@@ -117,35 +145,50 @@
         "sub": "RU · production",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3c/7b/b2/3c7bb28c-fd30-12ac-ea5d-7d053e7d6256/3616553083826.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "Слава Марлоу"
+        "sourceId": "Слава Марлоу",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Sqweezey",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/4e825b7f576e3499380fd6c54fcb6bfa/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "Sqweezey"
+        "sourceId": "Sqweezey",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Muzza",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/a61fb2d8f318ea61c1f50290a71bdb1f/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "Muzza"
+        "sourceId": "Muzza",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Young God",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/b754841d1eebff32aa04c5c0bd8aa5d1/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "Young God"
+        "sourceId": "Young God",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "FrozenGangBeatz",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/89e5882edc444a067b2cb01ba90c34a8/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "FrozenGangBeatz"
+        "sourceId": "FrozenGangBeatz",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       }
     ],
     "producer": [
@@ -154,35 +197,50 @@
         "sub": "RU · production",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3c/7b/b2/3c7bb28c-fd30-12ac-ea5d-7d053e7d6256/3616553083826.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "Слава Марлоу"
+        "sourceId": "Слава Марлоу",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Sqweezey",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/4e825b7f576e3499380fd6c54fcb6bfa/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "Sqweezey"
+        "sourceId": "Sqweezey",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Muzza",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/a61fb2d8f318ea61c1f50290a71bdb1f/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "Muzza"
+        "sourceId": "Muzza",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Young God",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/b754841d1eebff32aa04c5c0bd8aa5d1/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "Young God"
+        "sourceId": "Young God",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "FrozenGangBeatz",
         "sub": "RU · production",
         "photo": "https://cdn-images.dzcdn.net/images/artist/89e5882edc444a067b2cb01ba90c34a8/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "FrozenGangBeatz"
+        "sourceId": "FrozenGangBeatz",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       }
     ],
     "breakout": [
@@ -191,109 +249,124 @@
         "sub": "дебют 2026",
         "photo": "https://cdn-images.dzcdn.net/images/artist/89283acd5934ab56aa3ee8e0c1d5b586/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1370856687"
+        "sourceId": "1370856687",
+        "release": "2026-12-11",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "eneshka soul",
         "sub": "дебют 2026",
         "photo": "https://cdn-images.dzcdn.net/images/artist/b231f1b6846e64e90c4d3380671e7a8b/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "6837195295"
+        "sourceId": "6837195295",
+        "release": "2026-10-16",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "ToFik DJ",
         "sub": "дебют 2026",
         "photo": "https://cdn-images.dzcdn.net/images/artist/f76775baaebf281fa308e18ba28a5732/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1896572985"
+        "sourceId": "1896572985",
+        "release": "2026-09-24",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Runatu",
-        "sub": "дебют 2026",
-        "photo": "https://cdn-images.dzcdn.net/images/artist/1074265bbd51cfde777b394e86c5f19d/1000x1000-000000-80-0-0.jpg",
-        "source": "itunes",
-        "sourceId": "1896518937"
+        "sub": "",
+        "photo": "",
+        "source": "manual",
+        "sourceId": "Runatu",
+        "release": "",
+        "kind": "",
+        "albumType": ""
       },
       {
         "name": "Чёрный капитал & Елена Народная",
         "sub": "дебют 2026",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/13/ba/99/13ba99cb-1aa9-d3da-46c1-a6a363b40b40/0.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "1873558226"
+        "sourceId": "1873558226",
+        "release": "2026-02-11",
+        "kind": "artist",
+        "albumType": ""
       }
     ],
     "hype": [
-      {
-        "name": "Дай же мені цей ритм (TEMRA Remix)",
-        "sub": "DNK",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/70/e0/d870e07b-fe1c-a947-0154-b554cd2829e9/artwork.jpg/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6836570870"
-      },
-      {
-        "name": "Весь этот мир (IZOTOV & gotlucky Day Zero Remix)",
-        "sub": "NEMIGA & Дорогой Дневник",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/e9/e3/8ee9e3ca-ea25-6f3c-e8e9-676cb14cea67/cover.png/600x600bb.png",
-        "source": "itunes",
-        "sourceId": "6848622113"
-      },
       {
         "name": "Ты не бойся ночи",
         "sub": "ENZRO",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/cc/d6/cbccd600-646a-6b6e-8c20-c2b0c7a03c94/0.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6767217103"
+        "sourceId": "6767217103",
+        "release": "2026-04-15",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Земляк",
         "sub": "Koss & ПЛУТТО",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/8c/34/438c34f5-d859-bb13-c99c-0468296db210/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6807444951"
+        "sourceId": "6807444951",
+        "release": "2026-09-11",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Украсть тебя",
         "sub": "МАЯК X",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/04/d8/b704d867-11ec-0252-a5ea-62f16b6121fd/cover.jpg/600x600bb.png",
         "source": "itunes",
-        "sourceId": "6820477982"
+        "sourceId": "6820477982",
+        "release": "2026-10-08",
+        "kind": "track",
+        "albumType": ""
       }
     ],
     "streamer": [
-      {
-        "name": "Кондиции (Слэй Кинг)",
-        "sub": "Влад Раговский · 2026",
-        "photo": "https://cdn-images.dzcdn.net/images/cover/5dcc1eb90428825b4051947731c95036/1000x1000-000000-80-0-0.jpg",
-        "source": "deezer",
-        "sourceId": "3897787681"
-      },
       {
         "name": "Кентавр",
         "sub": "Влад Раговский · 2026",
         "photo": "https://cdn-images.dzcdn.net/images/cover/a92904e5c867fac0e05b3a196a18289a/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
-        "sourceId": "4218859112"
+        "sourceId": "4218859112",
+        "release": "2026-08-12",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Game",
         "sub": "МЕЛСТРОЙ · 2026",
         "photo": "https://cdn-images.dzcdn.net/images/cover/a2acd29552d4726dee6e60e9ba09dc0e/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
-        "sourceId": "4265200602"
+        "sourceId": "4265200602",
+        "release": "2026-09-09",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Русский Канье",
         "sub": "5opka · 2026",
         "photo": "https://cdn-images.dzcdn.net/images/cover/984f30e29be1e25db2473dcc6dc3b539/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
-        "sourceId": "4416106691"
+        "sourceId": "4416106691",
+        "release": "2026-11-16",
+        "kind": "track",
+        "albumType": ""
       },
       {
         "name": "Завоз",
         "sub": "5opka · 2026",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cd/ad/38/cdad382a-563f-60a6-6eed-81e527a22aeb/cover.png/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "6820974243"
+        "sourceId": "6820974243",
+        "release": "2026-10-20",
+        "kind": "track",
+        "albumType": ""
       }
     ],
     "underground": [
@@ -302,35 +375,50 @@
         "sub": "RU · андеграунд",
         "photo": "https://cdn-images.dzcdn.net/images/artist/174190c3cdc897368a8fa6eaede24cc2/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1631611477"
+        "sourceId": "1631611477",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "madk1d",
         "sub": "RU · андеграунд",
         "photo": "https://cdn-images.dzcdn.net/images/artist/9d710ff7ef2045519a0b1835966e684c/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1598190372"
+        "sourceId": "1598190372",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Овсянкин",
         "sub": "RU · андеграунд",
         "photo": "https://cdn-images.dzcdn.net/images/artist/9f6854b50d81f5748bb628feef42731d/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1156448700"
+        "sourceId": "1156448700",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "ЗАМАЙ",
         "sub": "RU · андеграунд",
         "photo": "https://cdn-images.dzcdn.net/images/artist/576cf6c459a9fee2c58566c9e7d1d3dd/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1150519646"
+        "sourceId": "1150519646",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Полка",
         "sub": "RU · андеграунд",
         "photo": "https://cdn-images.dzcdn.net/images/artist/c16f99cc12c91e48abf7bb969025c258/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "1617870145"
+        "sourceId": "1617870145",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       }
     ],
     "oldschool": [
@@ -339,35 +427,50 @@
         "sub": "RU · олдскул",
         "photo": "https://cdn-images.dzcdn.net/images/artist/bfcd4de0ab40dad05290b9d949e88662/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "738269410"
+        "sourceId": "738269410",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Кровосток",
         "sub": "RU · олдскул",
         "photo": "https://cdn-images.dzcdn.net/images/artist/940fc2e5f4178b3da04f2824ef9250dd/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "685986151"
+        "sourceId": "685986151",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "АК-47",
         "sub": "RU · олдскул",
         "photo": "https://cdn-images.dzcdn.net/images/artist/27d5a3d0bee940004148ba1efaa47a11/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "590332748"
+        "sourceId": "590332748",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "CENTR",
         "sub": "RU · олдскул",
         "photo": "https://cdn-images.dzcdn.net/images/artist/1752980d0a37b7ccb740941156f2d2fd/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "362131770"
+        "sourceId": "362131770",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       },
       {
         "name": "Триада",
         "sub": "RU · олдскул",
         "photo": "https://cdn-images.dzcdn.net/images/artist/d76e8b27bd5477c1c7c4e80ff4816ff9/1000x1000-000000-80-0-0.jpg",
         "source": "itunes",
-        "sourceId": "586174462"
+        "sourceId": "586174462",
+        "release": "",
+        "kind": "artist",
+        "albumType": ""
       }
     ]
   }

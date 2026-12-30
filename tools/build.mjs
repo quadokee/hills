@@ -21,6 +21,40 @@ const scripts = ["app.js", "vote.js", "captcha.js", "config.js"];
 const jsons = ["data/nominees.json", "data/artists.json"];
 const nomOrder = ["album", "favorite", "track", "beat", "producer", "breakout", "hype", "streamer", "underground", "oldschool"];
 const maxPerNom = 5;
+const releaseNoms = new Set(["album", "track", "hype", "streamer"]);
+const badTitle = /\b(single|remix|remix pack|sped up|slowed|instrumental|acapella|live|demo)\b/i;
+const dateRe = /^(\d{4})-(\d{2})-(\d{2})/;
+
+const parseIsoDate = (value) => {
+  if (typeof value !== "string") return null;
+  const match = value.trim().match(dateRe);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
+  return { year, month, day };
+};
+
+const isStrict2026Release = (item) => {
+  const raw = item.release || item.releaseDate || item.release_date;
+  const parsed = parseIsoDate(raw);
+  return Boolean(parsed && parsed.year === 2026);
+};
+
+const isJunkTitle = (title) => badTitle.test(title || "");
+
+const passesNomination = (nom, item) => {
+  if (isJunkTitle(item.name)) return false;
+  if (nom === "album") {
+    if ((item.albumType || item.collectionType || "album").toLowerCase() !== "album") return false;
+    if (typeof item.trackCount === "number" && item.trackCount < 6) return false;
+    return isStrict2026Release(item);
+  }
+  if (releaseNoms.has(nom)) return isStrict2026Release(item);
+  return true;
+};
 
 const parseArtists = () => {
   const mdPath = join(root, "artists.md");
@@ -41,7 +75,14 @@ const parseArtists = () => {
     const parts = item[1].split("|").map((part) => part.trim());
     if (!parts[0]) continue;
     if (sections[currentKey].length >= maxPerNom) continue;
-    sections[currentKey].push({ name: parts[0], sub: parts[1] || "", photo: parts[2] || "" });
+    sections[currentKey].push({
+      name: parts[0],
+      sub: parts[1] || "",
+      photo: parts[2] || "",
+      release: parts[3] || "",
+      kind: parts[4] || "",
+      albumType: parts[5] || "",
+    });
   }
   return sections;
 };
@@ -59,7 +100,7 @@ const buildFeatured = () => {
     }
     return null;
   };
-  const out = { lineups: {} };
+  const out = { lineups: {}, dropped: 0 };
   for (const key of nomOrder) {
     const entries = (parsed[key] || []).slice(0, maxPerNom).map((entry) => {
       const hit = find(key, entry.name);
@@ -69,11 +110,20 @@ const buildFeatured = () => {
         photo: entry.photo || (hit ? hit.photo : ""),
         source: hit ? hit.source : "manual",
         sourceId: hit ? hit.sourceId : entry.name,
+        release: entry.release || (hit ? hit.release || "" : ""),
+        kind: entry.kind || (hit ? hit.kind || "" : ""),
+        albumType: entry.albumType || (hit ? hit.albumType || "" : ""),
+        trackCount: hit ? hit.trackCount : undefined,
       };
+    }).filter((entry) => {
+      if (passesNomination(key, entry)) return true;
+      out.dropped += 1;
+      return false;
     });
     out.lineups[key] = entries;
   }
-  writeFileSync(join(root, "data/featured.json"), JSON.stringify(out, null, 2));
+  if (out.dropped) console.log(`artists.md: dropped ${out.dropped} invalid entries`);
+  writeFileSync(join(root, "data/featured.json"), JSON.stringify(out.lineups ? { lineups: out.lineups } : out, null, 2));
 };
 
 buildFeatured();

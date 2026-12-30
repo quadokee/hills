@@ -876,6 +876,99 @@ if (deck) {
       .catch(() => null);
   };
 
+  let deezerSeq = 0;
+  const deezerJsonp = (path, params = {}) =>
+    new Promise((resolve) => {
+      const cb = `__dzr${++deezerSeq}_${Date.now()}`;
+      const script = document.createElement("script");
+      let settled = false;
+      const finish = (value) => {
+        if (settled) return;
+        settled = true;
+        delete window[cb];
+        script.remove();
+        resolve(value);
+      };
+      window[cb] = (data) => finish(data || {});
+      script.onerror = () => finish({});
+      const query = new URLSearchParams({ ...params, output: "jsonp", callback: cb });
+      script.src = `https://api.deezer.com${path}?${query.toString()}`;
+      document.head.append(script);
+      setTimeout(() => finish({}), 6000);
+    });
+
+  const searchDeezerReleases = (nom, term) => {
+    if (artistNoms.has(nom)) return Promise.resolve([]);
+    const isAlbum = nom === "album" || nom === "favorite_album";
+    const path = isAlbum ? "/search/album" : "/search";
+    return deezerJsonp(path, { q: term, limit: "20" })
+      .then(async (data) => {
+        const rows = ((data && data.data) || []).slice();
+        const queryKey = normKey(term);
+        const tier = (title, artist) => {
+          const nt = normKey(title);
+          const na = normKey(artist);
+          if (nt === queryKey || na === queryKey) return 2;
+          if (queryKey && (nt.includes(queryKey) || na.includes(queryKey))) return 1;
+          return 0;
+        };
+        rows.sort((a, b) => {
+          const ta = tier(a.title || "", (a.artist || {}).name || "");
+          const tb = tier(b.title || "", (b.artist || {}).name || "");
+          if (tb !== ta) return tb - ta;
+          return (Number(b.rank || b.fans || 0) || 0) - (Number(a.rank || a.fans || 0) || 0);
+        });
+        const picked = rows.slice(0, 8);
+        const details = await Promise.all(
+          picked.map(async (row) => {
+            const artist = ((row.artist || {}).name) || "";
+            if (isAlbum) {
+              const albumId = row.id;
+              if (!albumId) return null;
+              const detail = await deezerJsonp(`/album/${albumId}`);
+              const release = (detail.release_date || row.release_date || "").slice(0, 10);
+              const recordType = String(detail.record_type || row.record_type || "").toLowerCase();
+              const cover = detail.cover_xl || row.cover_xl || "";
+              const trackCount = typeof detail.nb_tracks === "number" ? detail.nb_tracks : undefined;
+              const item = {
+                name: row.title,
+                sub: artist,
+                photo: cover,
+                source: "deezer",
+                sourceId: String(albumId),
+                kind: "album",
+                albumType: recordType || "album",
+                collectionType: recordType || "album",
+                trackCount,
+                release,
+                popularity: Number(row.fans || 0) || 0,
+                meta: { artists: [artist], features: [], producers: [], album: row.title, cover },
+              };
+              return passesNom(nom, item) ? item : null;
+            }
+            const album = row.album || {};
+            const detail = album.id ? await deezerJsonp(`/album/${album.id}`) : {};
+            const release = (detail.release_date || "").slice(0, 10);
+            const cover = detail.cover_xl || album.cover_xl || "";
+            const item = {
+              name: row.title,
+              sub: `${artist}${album.title ? ` · ${album.title}` : ""}`,
+              photo: cover,
+              source: "deezer",
+              sourceId: String(row.id),
+              kind: "track",
+              release,
+              popularity: Number(row.rank || 0) || 0,
+              meta: { artists: [artist], features: [], producers: [], album: album.title || "", cover },
+            };
+            return passesNom(nom, item) ? item : null;
+          })
+        );
+        return details.filter(Boolean);
+      })
+      .catch(() => []);
+  };
+
   const searchDeezerArtists = (nom, term) =>
     new Promise((resolve) => {
       if (!artistNoms.has(nom)) return resolve([]);
@@ -1157,15 +1250,16 @@ if (deck) {
     addResults.innerHTML = '<p class="modal-empty">Ищем…</p>';
     Promise.all([
       searchDeezerArtists(nom, term),
+      searchDeezerReleases(nom, term),
       searchGenius(nom, term),
       searchSoundcloud(nom, term),
       searchItunes(nom, term).catch(() => []),
     ])
-      .then(([deezer, genius, soundcloud, itunes]) => {
+      .then(([deezerArtists, deezerReleases, genius, soundcloud, itunes]) => {
         if (token !== searchToken) return;
         const ordered = artistNoms.has(nom)
-          ? deezer.concat(genius, itunes, soundcloud)
-          : soundcloud.concat(genius, itunes, deezer);
+          ? deezerArtists.concat(genius, itunes, soundcloud)
+          : soundcloud.concat(deezerReleases, genius, itunes);
         const merged = sortByRelevance(term, dedupeItems(nom, ordered.filter((item) => passesNom(nom, item))));
         lastResults = merged;
         shownCount = 6;

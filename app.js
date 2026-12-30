@@ -100,7 +100,7 @@ copyButtons.forEach((button) => {
       button.textContent = "Скопировано";
       button.classList.add("is-copied");
       setTimeout(() => {
-        button.textContent = "Скопировать";
+        button.textContent = "Копировать";
         button.classList.remove("is-copied");
       }, 1600);
     };

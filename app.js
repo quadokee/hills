@@ -90,3 +90,36 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
+
+const copyButtons = document.querySelectorAll("[data-copy]");
+
+copyButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const value = button.dataset.copy || "";
+    const done = () => {
+      button.textContent = "Скопировано";
+      button.classList.add("is-copied");
+      setTimeout(() => {
+        button.textContent = "Скопировать";
+        button.classList.remove("is-copied");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done).catch(() => {});
+    } else {
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        done();
+      } catch (error) {
+        return;
+      }
+      area.remove();
+    }
+  });
+});

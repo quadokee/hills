@@ -1718,3 +1718,159 @@ main {
     transform: none;
   }
 }
+
+.support-page {
+  align-items: stretch;
+}
+
+.support-page .page-lead {
+  margin-bottom: 24px;
+}
+
+.pay-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  margin-bottom: 30px;
+  border-radius: var(--radius);
+  background: #191212;
+  border: 1px solid #45201f;
+}
+
+.pay-card h2 {
+  margin: 0 0 4px;
+  font-family: "Cormorant", Georgia, serif;
+  font-weight: 600;
+  font-size: 26px;
+}
+
+.pay-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.support-sub {
+  margin: 0 0 14px;
+  font-family: "Cormorant", Georgia, serif;
+  font-weight: 600;
+  font-size: 26px;
+}
+
+.wallet-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.wallet-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: background 0.25s var(--ease);
+}
+
+.wallet-item:hover {
+  background: var(--surface-2);
+}
+
+.wallet-ico {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--bone);
+}
+
+.wallet-ico svg {
+  width: 20px;
+  height: 20px;
+}
+
+.wallet-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.wallet-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wallet-name small {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.wallet-addr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wallet-copy {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: 600 12px "Manrope", sans-serif;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.18s var(--ease);
+}
+
+.wallet-copy:hover {
+  color: var(--text);
+  background: #241f1f;
+}
+
+.wallet-copy:active {
+  transform: scale(0.96);
+}
+
+.wallet-copy.is-copied {
+  color: #fff;
+  background: var(--red);
+}
+
+@media (max-width: 560px) {
+  .pay-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pay-card .btn {
+    width: 100%;
+  }
+
+  .wallet-item {
+    flex-wrap: wrap;
+  }
+
+  .wallet-addr {
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .wallet-copy {
+    width: 100%;
+  }
+}

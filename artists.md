@@ -4,71 +4,66 @@
 Больше 5 строк не подставится. В album/track/hype/streamer проходят только релизы с полной датой 2026-01-01..2026-12-31 без слов single, remix, sped up, slowed, instrumental, acapella, live, demo; в album — только album от 6 треков.
 
 ## album — Альбом года
-- MILITANTUM
-- I AM 2
-- 
-- ЕДИНСТВЕННЫЙ РЭПЕР
-- MIXTAPE
-
-## favorite — Любимый трек
-- Петербург
-- ОРГАНИЗАЦИЯ
-- Ветром Снегом Зноем
-- Патрон
-- Нас укроет ночь
+- MILITANTUM - Темный Принц
+- I AM 2 - MACAN
+- CRISIS MANAGEMENT - королевский XVII
+- Красивое Зло - VILLIAN  
+- ЕДИНСТВЕННЫЙ РЭПЕР - СЛАВА КПСС
 
 ## track — Трек года
-- Нас укроет ночь
-- Лопата
-- Весь этот мир
-- Нравишься
-- Туча
-
-## beat — Бит года
-- Слава Марлоу
-- Sqweezey
-- Muzza
-- Young God
-- FrozenGangBeatz
+- gotlibgotlibgotlib - Агенство насилия
+- k0vertessence - что тебя гложит
+- VILLIAN & madk1d - ДИНАСТИЯ
+- Toxi$ & Дора - Знак
+- тёмный принц & madk1d – летник
 
 ## producer — Продюсер года
-- Слава Марлоу
-- Sqweezey
-- Muzza
-- Young God
-- FrozenGangBeatz
+- kenichi555
+- rayx
+- greyrock
+- zombiqe
+- k0vertessence
 
 ## breakout — Прорыв года
-- Денис Дубовик
-- eneshka soul
-- ToFik DJ
-- Runatu
-- Чёрный капитал & Елена Народная
+- cardinparis
+- TOLY SUMMER
+- Gazan
+- Onda Andar
+- k0vertessence
 
-## hype — Хайп
-- Дай же мені цей ритм (TEMRA Remix)
-- Весь этот мир (IZOTOV & gotlucky Day Zero Remix)
+## hype — ХАЙП
 - Ты не бойся ночи
-- Земляк
-- Украсть тебя
+- GAZAN - 67
+- Цуефа - Я ТЕБЯ МОГНУ
+- MIA BOYKA - ЭКСПОНАТ
+- 
 
 ## streamer — Стримерский трек года
+- СЕРЕГА ПИРАТ - прости я не знаю
+- rejiboy - САПОГИ
+- rejiboi - ятялю
+- 5opka × mellsher × вова солодков – туса медуза
 - Кондиции
-- Кентавр
-- Game
-- Русский Канье
-- Завоз
 
 ## underground — Андеграунд-артист года
-- tewiq
-- 
-- Овсянкин
-- 
-- Полка
+- Tewiq
+- Dexey!
+- zombiqe
+- Onda Andar
+- k0vertessence
 
-## oldschool — Старая школа
-- Каспийский Груз
-- Кровосток
-- АК-47
-- CENTR
-- Триада
+## favorite_album — Любимый альбом
+- мрачные треды - Темный Принц
+- NO COMMERCIAL LYRICS - Heronwater
+- SALUKI - BOLSHIE KURTKI
+- ЛСП - One More City 
+- Азбука - Чипинкос
+
+
+## favorite — Любимый трек
+- Тёмный Принц - WEB 2.0
+- HERONWATER - Одаривает
+- SQWORE - Звезда Упала
+- tewiq - подиум +паранойя, королевский XVII
+- ONDA ANDAR - cachalot #2016
+

@@ -442,6 +442,10 @@ def build_favorite():
                 continue
             if is_junk_title(row.get("trackName") or ""):
                 continue
+            release = (row.get("releaseDate") or "")[:10]
+            parsed_year = parse_iso_date(release)
+            if not parsed_year or parsed_year.year == 2026:
+                continue
             tid = str(row.get("trackId", ""))
             if tid in seen:
                 continue
@@ -453,9 +457,53 @@ def build_favorite():
                 "photo": cover,
                 "source": "itunes",
                 "sourceId": tid,
-                "release": (row.get("releaseDate") or "")[:10],
+                "release": release,
                 "kind": "track",
-                "meta": {"artists": [row.get("artistName", artist)], "features": [], "producers": [], "album": row.get("collectionName", ""), "cover": cover, "released": (row.get("releaseDate") or "")[:10]},
+                "meta": {"artists": [row.get("artistName", artist)], "features": [], "producers": [], "album": row.get("collectionName", ""), "cover": cover, "released": release},
+            })
+            break
+    return out
+
+
+def build_favorite_album():
+    out = []
+    seen = set()
+    for artist in FAVORITE_ARTISTS:
+        url = "https://itunes.apple.com/search?" + urllib.parse.urlencode(
+            {"term": artist, "entity": "album", "limit": 10, "country": "ru"}
+        )
+        try:
+            rows = get(url).get("results", [])
+        except Exception:
+            continue
+        for row in rows:
+            if row.get("collectionType") != "Album":
+                continue
+            title = row.get("collectionName") or ""
+            if is_junk_title(title):
+                continue
+            release = (row.get("releaseDate") or "")[:10]
+            parsed_year = parse_iso_date(release)
+            if not parsed_year or parsed_year.year == 2026:
+                continue
+            if artist.lower() not in (row.get("artistName") or "").lower():
+                continue
+            cid = str(row.get("collectionId", ""))
+            if cid in seen:
+                continue
+            seen.add(cid)
+            cover = upscale(row.get("artworkUrl100", ""))
+            out.append({
+                "name": title,
+                "sub": row.get("artistName", artist),
+                "photo": cover,
+                "source": "itunes",
+                "sourceId": cid,
+                "release": release,
+                "kind": "album",
+                "albumType": "album",
+                "trackCount": row.get("trackCount"),
+                "meta": {"artists": [row.get("artistName", artist)], "features": [], "producers": [], "album": title, "cover": cover, "released": release},
             })
             break
     return out
@@ -504,6 +552,7 @@ def main():
     underground = build_curated(UNDERGROUND, "RU · андеграунд", exclude=POPULAR, require_2026=True)
     oldschool = build_curated(OLDSCHOOL, "RU · олдскул")
     favorite = build_favorite()
+    favorite_album = build_favorite_album()
     data = {
         "season": 1,
         "year": SEASON_START[:4],
@@ -519,6 +568,7 @@ def main():
             "underground": [clean(x) for x in underground],
             "oldschool": [clean(x) for x in oldschool],
             "favorite": [clean(x) for x in favorite],
+            "favorite_album": [clean(x) for x in favorite_album],
         },
     }
     with open(OUT, "w", encoding="utf-8") as fh:

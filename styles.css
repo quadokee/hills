@@ -1432,16 +1432,81 @@ main {
   }
 
   .slide-row {
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 46vh;
+    gap: 8px;
+    padding: 0 2px 6px;
+    scroll-snap-type: none;
+  }
+
+  .cand {
+    width: 100% !important;
+    flex-direction: row;
+    align-items: center;
     gap: 10px;
-    padding: 4px 2px 8px;
+    padding: 7px;
+    border-radius: 12px;
+    background: var(--surface);
+    animation: none;
+    transition: background 0.25s var(--ease);
+  }
+
+  .cand:hover,
+  .cand:active {
+    background: var(--surface-2);
+  }
+
+  .cand-cover {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+    border-radius: 9px;
+  }
+
+  .cand:hover .cand-cover,
+  .cand:active .cand-cover {
+    transform: none;
+  }
+
+  .cand:hover .cand-cover img {
+    transform: none;
+  }
+
+  .cand-initials {
+    font-size: 20px;
+  }
+
+  .cand-badge {
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .cand-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .cand-text {
+    flex: 1;
   }
 
   .cand-name {
-    font-size: 13px;
+    font-size: 14px;
+    white-space: normal;
   }
 
   .cand-sub {
-    font-size: 11px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .cand.is-selected {
+    background: #1e1414;
   }
 
   .slide-actions {

@@ -2,76 +2,74 @@ const deck = document.getElementById("deck");
 
 if (deck) {
   const cfg = window.HILLS_CONFIG || {};
-  const order = ["album", "favorite", "track", "beat", "producer", "breakout", "hype", "streamer", "underground", "oldschool"];
-  const colors = ["red", "ivory", "amber", "sage", "bone", "clay", "gold", "berry", "olive", "copper"];
+  const order = ["album", "track", "favorite", "favorite_album", "producer", "breakout", "hype", "streamer", "underground"];
+  const colors = ["red", "amber", "ivory", "bone", "clay", "gold", "berry", "sage", "copper"];
   const labels = {
     album: "Альбом года",
-    favorite: "Любимый трек",
     track: "Трек года",
-    beat: "Бит года",
+    favorite: "Любимый трек",
+    favorite_album: "Любимый альбом",
     producer: "Продюсер года",
     breakout: "Прорыв года",
     hype: "Хайп",
     streamer: "Стримерский трек года",
     underground: "Андеграунд-артист года",
-    oldschool: "Старая школа",
   };
   const entities = {
     album: "album",
-    favorite: "song",
     track: "song",
-    beat: "song",
+    favorite: "song",
+    favorite_album: "album",
     producer: "musicArtist",
     breakout: "musicArtist",
     hype: "song",
     streamer: "song",
     underground: "musicArtist",
-    oldschool: "musicArtist",
   };
   const kindLabels = {
     album: "альбом",
-    favorite: "трек",
     track: "трек",
-    beat: "трек",
+    favorite: "трек",
+    favorite_album: "альбом",
     producer: "артист",
     breakout: "артист",
     hype: "трек",
     streamer: "трек",
     underground: "артист",
-    oldschool: "артист",
   };
   const entityHint = {
     album: "Ищем только альбомы 2026 года.",
-    favorite: "Любой год. Ищем только треки.",
     track: "Ищем только треки 2026 года.",
-    beat: "Ищем только треки 2026 года.",
+    favorite: "Любой год, кроме 2026. Только треки.",
+    favorite_album: "Любой год, кроме 2026. Только альбомы.",
     producer: "Ищем только артистов и продюсеров.",
     breakout: "Ищем только артистов.",
     hype: "Ищем только треки 2026 года.",
     streamer: "Ищем только треки стримеров 2026 года.",
     underground: "Ищем только артистов.",
-    oldschool: "Ищем только артистов.",
   };
   const geniusTypes = {
     album: "album",
-    favorite: "song",
     track: "song",
-    beat: "song",
+    favorite: "song",
+    favorite_album: "album",
     producer: "artist",
     breakout: "artist",
     hype: "song",
     streamer: "song",
     underground: "artist",
-    oldschool: "artist",
   };
-  const artistNoms = new Set(["producer", "breakout", "underground", "oldschool"]);
-  const yearNoms = new Set(["album", "track", "beat", "hype", "streamer"]);
+  const artistNoms = new Set(["producer", "breakout", "underground"]);
   const releaseNoms = new Set(["album", "track", "hype", "streamer"]);
+  const otherYearNoms = new Set(["favorite", "favorite_album"]);
+  const yearNoms = new Set([...releaseNoms, ...otherYearNoms]);
   const seasonYear = "2026";
   const junkTitle = /\b(single|remix|remix pack|sped up|slowed|instrumental|acapella|live|demo)\b/i;
   const dateRe = /^(\d{4})-(\d{2})-(\d{2})/;
   const yearError = "Допускаются только релизы 2026 года";
   const albumError = "Только альбомы 2026 года: не синглы, EP, ремиксы и не короче 6 треков";
+  const otherYearError = "Для любимых номинаций нужен релиз любого года, кроме 2026";
+  const otherAlbumError = "Для любимого альбома нужен альбом любого года, кроме 2026";
 
   const parseIsoDate = (value) => {
     if (typeof value !== "string") return null;
@@ -85,36 +83,52 @@ if (deck) {
     return { year, month, day };
   };
 
-  const isStrict2026Release = (item) => {
+  const releaseYear = (item) => {
     const raw = item.release || item.releaseDate || item.release_date;
     const parsed = parseIsoDate(raw);
-    return Boolean(parsed && parsed.year === 2026);
+    return parsed ? parsed.year : null;
+  };
+
+  const isStrict2026Release = (item) => releaseYear(item) === 2026;
+
+  const isOtherYearRelease = (item) => {
+    const year = releaseYear(item);
+    return year !== null && year !== 2026;
   };
 
   const isJunkTitle = (title) => junkTitle.test(title || "");
+
+  const isAlbumKind = (item) => {
+    const kind = (item.albumType || item.collectionType || item.kind || "").toLowerCase();
+    if (kind && kind !== "album") return false;
+    return true;
+  };
 
   const passesNom = (nom, item) => {
     if (!item || !item.name) return false;
     if (isJunkTitle(item.name)) return false;
     if (nom === "album") {
-      if ((item.albumType || item.collectionType || "album").toLowerCase() !== "album") return false;
+      if (!isAlbumKind(item)) return false;
       if (typeof item.trackCount === "number" && item.trackCount < 6) return false;
       return isStrict2026Release(item);
     }
+    if (nom === "favorite_album") {
+      return isAlbumKind(item) && isOtherYearRelease(item);
+    }
+    if (nom === "favorite") return isOtherYearRelease(item);
     if (releaseNoms.has(nom)) return isStrict2026Release(item);
     return true;
   };
   const fallback = {
-    album: ["Скриптонит", "Молчат Дома", "Oxxxymiron", "ЛСП"],
-    favorite: ["Скриптонит", "Oxxxymiron", "Хаски"],
-    track: ["Хаски", "Big Baby Tape", "FACE", "Платина"],
-    beat: ["Aarne", "Sqweezey", "Muzza"],
-    producer: ["Слава Марлоу", "Aarne", "Sqweezey"],
-    breakout: [],
+    album: [],
+    track: [],
+    favorite: [],
+    favorite_album: [],
+    producer: ["kenichi555", "rayx", "greyrock", "zombiqe", "k0vertessence"],
+    breakout: ["cardinparis", "TOLY SUMMER", "Gazan", "Onda Andar", "k0vertessence"],
     hype: [],
     streamer: [],
-    underground: ["Tewiq"],
-    oldschool: ["Тёмный принц", "Heronwater"],
+    underground: ["Tewiq", "Dexey!", "zombiqe", "Onda Andar", "k0vertessence"],
   };
 
   const track = document.getElementById("deckTrack");
@@ -222,14 +236,35 @@ if (deck) {
     return span;
   };
 
+  const normKey = (text) => (text || "").toLowerCase().replace(/[^a-zа-яё0-9]+/g, "");
+
+  const dedupeKey = (nom, item) => {
+    if (artistNoms.has(nom)) return normKey(item.name);
+    const artist = (item.meta && item.meta.artists && item.meta.artists[0]) || (item.sub || "").split(/[·&,]/)[0];
+    return `${normKey(item.name)}|${normKey(artist)}`;
+  };
+
+  const dedupeItems = (nom, items) => {
+    const seen = new Set();
+    const out = [];
+    items.forEach((item) => {
+      const key = dedupeKey(nom, item);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      out.push(item);
+    });
+    return out;
+  };
+
   const candidatesFor = (nom) => {
-    const main = (base[nom] || []).concat(promoted[nom] || []).filter((item) => passesNom(nom, item));
+    const main = (base[nom] || []).concat(promoted[nom] || []);
+    const validMain = dedupeItems(nom, main.filter((item) => passesNom(nom, item)));
     const added = (custom[nom] || []).filter(
       (entry) =>
         passesNom(nom, entry) &&
-        !main.some((item) => `${item.source}:${item.sourceId}` === `${entry.source}:${entry.sourceId}`)
+        !validMain.some((item) => `${item.source}:${item.sourceId}` === `${entry.source}:${entry.sourceId}`)
     );
-    return added.concat(main);
+    return dedupeItems(nom, added.concat(validMain));
   };
 
   const controlState = (nom) => {
@@ -285,16 +320,18 @@ if (deck) {
   const fitCandWidth = (nom) => {
     const row = document.querySelector(`.slide-row[data-row="${nom}"]`);
     if (!row) return;
+    if (mobileQuery.matches) {
+      row.style.removeProperty("--cand-w");
+      return;
+    }
     const count = row.querySelectorAll(".cand").length;
     if (!count) return;
     const style = getComputedStyle(row);
     const gap = parseFloat(style.columnGap) || 16;
     const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
     const avail = row.clientWidth - pad;
-    const isMobile = mobileQuery.matches;
-    const per = Math.min(count, isMobile ? 2 : 6);
-    const cap = isMobile ? 190 : 9999;
-    const width = Math.min(cap, Math.floor((avail - gap * (per - 1)) / per));
+    const per = Math.min(count, 6);
+    const width = Math.floor((avail - gap * (per - 1)) / per);
     row.style.setProperty("--cand-w", `${Math.max(96, width)}px`);
   };
 
@@ -509,7 +546,7 @@ if (deck) {
       .catch(() => "");
 
   const passesType = (nom, row) => {
-    if (nom === "album") return row.wrapperType === "collection" && row.collectionType === "Album";
+    if (nom === "album" || nom === "favorite_album") return row.wrapperType === "collection" && row.collectionType === "Album";
     if (artistNoms.has(nom)) return row.wrapperType === "artist";
     return row.wrapperType === "track" && row.kind === "song";
   };
@@ -545,23 +582,27 @@ if (deck) {
     return fetch(url)
       .then((res) => res.json())
       .then(async (data) => {
+        const wantsAlbum = nom === "album" || nom === "favorite_album";
         const rows = (data.results || []).filter((row) => {
           if (!passesType(nom, row)) return false;
-          const title = nom === "album" ? row.collectionName : row.trackName || "";
+          const title = wantsAlbum ? row.collectionName : row.trackName || "";
           if (!artistNoms.has(nom) && isJunkTitle(title)) return false;
-          if (nom === "album") {
+          if (wantsAlbum) {
             if (row.collectionType !== "Album") return false;
-            if (typeof row.trackCount === "number" && row.trackCount < 6) return false;
+            if (nom === "album" && typeof row.trackCount === "number" && row.trackCount < 6) return false;
           }
-          if (yearNoms.has(nom) && !artistNoms.has(nom)) return isStrict2026Release({ releaseDate: row.releaseDate });
+          if (releaseNoms.has(nom) && !artistNoms.has(nom)) return isStrict2026Release({ releaseDate: row.releaseDate });
+          if (otherYearNoms.has(nom)) return isOtherYearRelease({ releaseDate: row.releaseDate });
           return true;
         });
         const unique = [];
         const seen = new Set();
         rows.forEach((row) => {
-          const id = String(nom === "album" ? row.collectionId : row.wrapperType === "artist" ? row.artistId : row.trackId);
-          if (!seen.has(id)) {
-            seen.add(id);
+          const nameKey = normKey(wantsAlbum ? row.collectionName : row.trackName);
+          const artistKey = normKey((row.artistName || "").split(/[&,]/)[0]);
+          const key = artistNoms.has(nom) ? nameKey : `${nameKey}|${artistKey}`;
+          if (nameKey && !seen.has(key)) {
+            seen.add(key);
             unique.push(row);
           }
         });
@@ -580,7 +621,7 @@ if (deck) {
             meta: { artists: [row.artistName], features: [], producers: [row.artistName], album: "", cover: photosList[i] },
           }));
         }
-        if (nom === "album") {
+        if (wantsAlbum) {
           return top.map((row) => ({
             name: row.collectionName,
             sub: row.artistName,
@@ -589,6 +630,7 @@ if (deck) {
             sourceId: String(row.collectionId),
             kind: "album",
             albumType: row.collectionType || "album",
+            collectionType: row.collectionType || "album",
             trackCount: typeof row.trackCount === "number" ? row.trackCount : undefined,
             release: (row.releaseDate || "").slice(0, 10),
             meta: { artists: [row.artistName], features: [], producers: [], album: row.collectionName, cover: upscale(row.artworkUrl100) },
@@ -617,14 +659,15 @@ if (deck) {
         const valid = hits.filter((hit) => hit && hit.type === allowed && hit.title && (hit.artist || hit.artists) && !isJunkTitle(hit.title));
         const verified = await Promise.all(valid.map((hit) => {
           const artist = Array.isArray(hit.artists) ? hit.artists[0] || "" : hit.artist || "";
-          const entity = nom === "album" ? "album" : "song";
+          const entity = nom === "album" || nom === "favorite_album" ? "album" : "song";
           return fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(`${hit.title} ${artist}`)}&entity=${entity}&limit=5&country=ru`)
             .then((res) => res.json())
             .then((data) => {
+              const wantsAlbum = nom === "album" || nom === "favorite_album";
               const row = (data.results || []).find((r) => {
-                const title = nom === "album" ? r.collectionName : r.trackName;
+                const title = wantsAlbum ? r.collectionName : r.trackName;
                 if (!title || title.toLowerCase() !== hit.title.toLowerCase()) return false;
-                if (nom === "album" && r.collectionType !== "Album") return false;
+                if (wantsAlbum && r.collectionType !== "Album") return false;
                 if (nom === "album" && typeof r.trackCount === "number" && r.trackCount < 6) return false;
                 if (!artistNoms.has(nom) && isJunkTitle(title)) return false;
                 return true;
@@ -632,7 +675,8 @@ if (deck) {
               if (!row) return null;
               const release = (row.releaseDate || "").slice(0, 10);
               if (releaseNoms.has(nom) && !isStrict2026Release({ release })) return null;
-              return { ...hit, release, kind: artistNoms.has(nom) ? "artist" : nom === "album" ? "album" : "track" };
+              if (otherYearNoms.has(nom) && !isOtherYearRelease({ release })) return null;
+              return { ...hit, release, kind: artistNoms.has(nom) ? "artist" : wantsAlbum ? "album" : "track" };
             })
             .catch(() => null);
         }));
@@ -691,65 +735,100 @@ if (deck) {
     return verifyArtist(username || "");
   };
 
-  const searchSoundcloud = (nom, term) => {
-    if (!cfg.soundcloudClientId) return Promise.resolve([]);
-    const isArtist = artistNoms.has(nom);
-    const url = `https://api-v2.soundcloud.com/search?q=${encodeURIComponent(term)}&client_id=${encodeURIComponent(cfg.soundcloudClientId)}&limit=12`;
-    return fetch(url)
-      .then((res) => res.json())
-      .then(async (data) => {
-        const col = (data && data.collection) || [];
-        if (isArtist) {
-          const users = col.filter((item) => item.kind === "user").slice(0, 6);
-          const items = await Promise.all(
-            users.map((user) => {
-              const followers = user.followers_count || 0;
-              return scAllowed(user.username, followers).then((ok) => {
-                if (!ok) return null;
-                const pic = (user.avatar_url || "").replace("-large", "-t500x500");
-                return {
-                  name: user.username,
-                  sub: `SoundCloud · ${followers} подписчиков`,
-                  photo: pic,
-                  source: "soundcloud",
-                  sourceId: String(user.id),
-                  kind: "artist",
-                  meta: { artists: [user.username], features: [], producers: [], album: "", cover: user.avatar_url || "", url: user.permalink_url || "" },
-                };
-              });
-            })
-          );
-          return items.filter(Boolean);
-        }
-        const tracks = col.filter((item) => item.kind === "track" && item.user).slice(0, 7);
-        const items = await Promise.all(
-          tracks.map(async (item) => {
-            const user = item.user || {};
-            let followers = user.followers_count;
-            if (typeof followers !== "number" && user.id) {
-              const full = await scUser(user.id);
-              followers = full && typeof full.followers_count === "number" ? full.followers_count : 0;
-            }
-            const ok = await scAllowed(user.username, followers || 0);
-            if (!ok) return null;
-            const art = (item.artwork_url || user.avatar_url || "").replace("-large", "-t500x500");
-            const release = String(item.release_date || item.display_date || "").slice(0, 10);
-            const candidate = {
-              name: item.title,
-              sub: `${user.username} · SoundCloud`,
-              photo: art,
-              source: "soundcloud",
-              sourceId: String(item.id),
-              kind: "track",
-              release,
-              meta: { artists: [user.username], features: [], producers: [], album: "", cover: art, url: item.permalink_url || "" },
-            };
-            return passesNom(nom, candidate) ? candidate : null;
-          })
-        );
-        return items.filter(Boolean);
+  const soundcloudOembed = (nom, term) => {
+    if (!artistNoms.has(nom)) return Promise.resolve(null);
+    const raw = term.trim();
+    const slug = raw.toLowerCase().replace(/\s+/g, "");
+    if (!slug) return Promise.resolve(null);
+    const url = /^https?:\/\//i.test(raw) ? raw : `https://soundcloud.com/${slug}`;
+    return fetch(`https://soundcloud.com/oembed?format=json&url=${encodeURIComponent(url)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.title) return null;
+        const thumb = data.thumbnail_url && !data.thumbnail_url.includes("fb_placeholder") ? data.thumbnail_url : "";
+        const author = data.author_name || slug;
+        const item = {
+          name: author,
+          sub: "SoundCloud",
+          photo: thumb,
+          source: "soundcloud",
+          sourceId: slug,
+          kind: "artist",
+          meta: { artists: [author], features: [], producers: [], album: "", cover: thumb, url },
+        };
+        return passesNom(nom, item) ? item : null;
       })
-      .catch(() => []);
+      .catch(() => null);
+  };
+
+  const searchSoundcloud = (nom, term) => {
+    const isArtist = artistNoms.has(nom);
+    const oembedPromise = soundcloudOembed(nom, term);
+    const apiBase = cfg.soundcloudProxy
+      ? `${cfg.soundcloudProxy}?q=${encodeURIComponent(term)}`
+      : cfg.soundcloudClientId
+        ? `https://api-v2.soundcloud.com/search?q=${encodeURIComponent(term)}&client_id=${encodeURIComponent(cfg.soundcloudClientId)}&limit=12`
+        : "";
+    const apiPromise = apiBase
+      ? fetch(apiBase)
+          .then((res) => res.json())
+          .then(async (data) => {
+            const col = (data && data.collection) || [];
+            if (isArtist) {
+              const users = col.filter((item) => item.kind === "user").slice(0, 6);
+              const items = await Promise.all(
+                users.map((user) => {
+                  const followers = user.followers_count || 0;
+                  return scAllowed(user.username, followers).then((ok) => {
+                    if (!ok) return null;
+                    const pic = (user.avatar_url || "").replace("-large", "-t500x500");
+                    return {
+                      name: user.username,
+                      sub: `SoundCloud · ${followers} подписчиков`,
+                      photo: pic,
+                      source: "soundcloud",
+                      sourceId: String(user.id),
+                      kind: "artist",
+                      meta: { artists: [user.username], features: [], producers: [], album: "", cover: user.avatar_url || "", url: user.permalink_url || "" },
+                    };
+                  });
+                })
+              );
+              return items.filter(Boolean);
+            }
+            const tracks = col.filter((item) => item.kind === "track" && item.user).slice(0, 7);
+            const items = await Promise.all(
+              tracks.map(async (item) => {
+                const user = item.user || {};
+                let followers = user.followers_count;
+                if (typeof followers !== "number" && user.id && cfg.soundcloudClientId && !cfg.soundcloudProxy) {
+                  const full = await scUser(user.id);
+                  followers = full && typeof full.followers_count === "number" ? full.followers_count : 0;
+                }
+                const ok = await scAllowed(user.username, followers || 0);
+                if (!ok) return null;
+                const art = (item.artwork_url || user.avatar_url || "").replace("-large", "-t500x500");
+                const release = String(item.release_date || item.display_date || "").slice(0, 10);
+                const candidate = {
+                  name: item.title,
+                  sub: `${user.username} · SoundCloud`,
+                  photo: art,
+                  source: "soundcloud",
+                  sourceId: String(item.id),
+                  kind: "track",
+                  release,
+                  meta: { artists: [user.username], features: [], producers: [], album: "", cover: art, url: item.permalink_url || "" },
+                };
+                return passesNom(nom, candidate) ? candidate : null;
+              })
+            );
+            return items.filter(Boolean);
+          })
+          .catch(() => [])
+      : Promise.resolve([]);
+    return Promise.all([apiPromise, oembedPromise]).then(([apiItems, oembedItem]) => {
+      return oembedItem ? [oembedItem].concat(apiItems) : apiItems;
+    });
   };
 
   const spotifyUrl = (item) => {
@@ -763,6 +842,8 @@ if (deck) {
       const empty = document.createElement("p");
       empty.className = "modal-empty";
       if (nom === "album") empty.textContent = `${albumError}.`;
+      else if (nom === "favorite_album") empty.textContent = `${otherAlbumError}.`;
+      else if (nom === "favorite") empty.textContent = `${otherYearError}.`;
       else if (releaseNoms.has(nom)) empty.textContent = `${yearError}.`;
       else empty.textContent = `Ничего подходящего не найдено. Нужен ${kindLabels[nom]}.`;
       addResults.append(empty);
@@ -802,7 +883,16 @@ if (deck) {
       const pick = () => {
         if (!passesNom(nom, item)) {
           const warn = addResults.querySelector(".modal-empty");
-          const message = nom === "album" ? albumError : releaseNoms.has(nom) ? yearError : `Нужен ${kindLabels[nom]}`;
+          const message =
+            nom === "album"
+              ? albumError
+              : nom === "favorite_album"
+                ? otherAlbumError
+                : nom === "favorite"
+                  ? otherYearError
+                  : releaseNoms.has(nom)
+                    ? yearError
+                    : `Нужен ${kindLabels[nom]}`;
           if (warn) warn.textContent = `${message}.`;
           else {
             const line = document.createElement("p");
@@ -825,6 +915,7 @@ if (deck) {
             release: item.release || "",
             kind: item.kind || "",
             albumType: item.albumType || "",
+            collectionType: item.collectionType || item.albumType || "",
             trackCount: item.trackCount,
             meta: item.meta,
           });
@@ -871,13 +962,7 @@ if (deck) {
     ])
       .then(([genius, soundcloud, itunes]) => {
         if (token !== searchToken) return;
-        const seen = new Set();
-        const merged = soundcloud.concat(genius, itunes).filter((item) => {
-          const key = `${item.name.toLowerCase()}|${(item.sub || "").split(" · ")[0].toLowerCase()}`;
-          if (seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        });
+        const merged = dedupeItems(nom, soundcloud.concat(genius, itunes).filter((item) => passesNom(nom, item)));
         lastResults = merged;
         shownCount = 6;
         renderResults(nom, merged, shownCount);
@@ -891,26 +976,30 @@ if (deck) {
   const loadNominees = () =>
     Promise.all([
       fetch("data/nominees.json").then((res) => res.json()),
+      fetch("data/lineup.json").then((res) => (res.ok ? res.json() : null)).catch(() => null),
       fetch("data/featured.json").then((res) => (res.ok ? res.json() : null)).catch(() => null),
-    ]).then(([data, featured]) => {
+    ]).then(([data, lineupData, featured]) => {
       const noms = data.nominations || {};
-      const lineup = (featured && featured.lineups) || {};
+      const lineup = (lineupData && lineupData.lineups) || (featured && featured.lineups) || {};
       order.forEach((nom) => {
         const chosen = Array.isArray(lineup[nom]) && lineup[nom].length ? lineup[nom] : noms[nom] || [];
-        base[nom] = chosen
-          .map((item) => ({
-            name: item.name,
-            sub: item.sub,
-            photo: item.photo,
-            source: item.source || "itunes",
-            sourceId: item.sourceId || item.name,
-            release: item.release || "",
-            kind: item.kind || "",
-            albumType: item.albumType || "",
-            trackCount: item.trackCount,
-          }))
-          .filter((item) => passesNom(nom, item))
-          .slice(0, 5);
+        base[nom] = dedupeItems(
+          nom,
+          chosen
+            .map((item) => ({
+              name: item.name,
+              sub: item.sub,
+              photo: item.photo,
+              source: item.source || "itunes",
+              sourceId: item.sourceId || item.name,
+              release: item.release || "",
+              kind: item.kind || "",
+              albumType: item.albumType || "",
+              collectionType: item.collectionType || item.albumType || "",
+              trackCount: item.trackCount,
+            }))
+            .filter((item) => passesNom(nom, item))
+        ).slice(0, 5);
       });
     });
 

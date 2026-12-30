@@ -45,26 +45,6 @@
         "trackCount": 8
       },
       {
-        "name": "SUSPENSE",
-        "sub": "Miyagi",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.jpg",
-        "source": "itunes",
-        "sourceId": "6844327985",
-        "meta": {
-          "artists": [
-            "Miyagi"
-          ],
-          "features": [],
-          "producers": [],
-          "album": "SUSPENSE",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.jpg"
-        },
-        "release": "2026-12-10",
-        "kind": "album",
-        "albumType": "album",
-        "trackCount": 16
-      },
-      {
         "name": "ЕДИНСТВЕННЫЙ РЭПЕР",
         "sub": "Слава КПСС",
         "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/63/04/6963044f-bd34-8580-aabd-c5aba47dc22a/cover.jpg/600x600bb.jpg",
@@ -185,24 +165,24 @@
         "trackCount": 14
       },
       {
-        "name": "CHAMPION SOUND",
-        "sub": "Эндшпиль & TumaniYO",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/3d/10/b93d10bf-cbae-919a-b1aa-678e9daec8fd/cover.jpg/600x600bb.jpg",
+        "name": "SUSPENSE",
+        "sub": "Miyagi",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "6793764976",
+        "sourceId": "6844327985",
         "meta": {
           "artists": [
-            "Эндшпиль & TumaniYO"
+            "Miyagi"
           ],
           "features": [],
           "producers": [],
-          "album": "CHAMPION SOUND",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/3d/10/b93d10bf-cbae-919a-b1aa-678e9daec8fd/cover.jpg/600x600bb.jpg"
+          "album": "SUSPENSE",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/3f/f4/b53ff4bc-9612-e222-0ae2-60153d1fce28/cover.jpg/600x600bb.jpg"
         },
-        "release": "2026-08-14",
+        "release": "2026-12-10",
         "kind": "album",
         "albumType": "album",
-        "trackCount": 10
+        "trackCount": 16
       },
       {
         "name": "Баста/Гуф 2026",
@@ -1958,22 +1938,22 @@
         "kind": "track"
       },
       {
-        "name": "Нас укроет ночь",
-        "sub": "MACAN & Kiliana · I AM 2",
-        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg",
+        "name": "Кино",
+        "sub": "MACAN · Кино - Single",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/34/e1/20/34e12052-3c63-b2b0-e8f3-8c6d38070528/cover.jpg/600x600bb.jpg",
         "source": "itunes",
-        "sourceId": "6847547351",
+        "sourceId": "1504672927",
         "meta": {
           "artists": [
-            "MACAN & Kiliana"
+            "MACAN"
           ],
           "features": [],
           "producers": [],
-          "album": "I AM 2",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg",
-          "released": "2026-12-18"
+          "album": "Кино - Single",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/34/e1/20/34e12052-3c63-b2b0-e8f3-8c6d38070528/cover.jpg/600x600bb.jpg",
+          "released": "2020-03-30"
         },
-        "release": "2026-12-18",
+        "release": "2020-03-30",
         "kind": "track"
       },
       {
@@ -2204,6 +2184,7 @@
         "release": "2025-05-23",
         "kind": "track"
       }
-    ]
+    ],
+    "favorite_album": []
   }
 }

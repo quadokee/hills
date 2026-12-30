@@ -1,7 +1,8 @@
 window.HILLS_CONFIG = {
   telegram: "https://t.me/hillsnominate",
   geniusProxy: "",
-  soundcloudClientId: "",
+  soundcloudClientId: "wWpjnJprPZHR7iMxKjkXiVEcOEGPrC6t",
+  soundcloudProxy: "",
   turnstileKey: "",
   rotateThreshold: 500,
 };

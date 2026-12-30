@@ -1,0 +1,750 @@
+{
+  "lineups": {
+    "album": [
+      {
+        "name": "MILITANTUM",
+        "sub": "тёмный принц",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/0bc11029eee833811234e697d3554635/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "1025691282",
+        "release": "2026-07-10",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 17,
+        "meta": {
+          "artists": [
+            "тёмный принц"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "MILITANTUM",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/0bc11029eee833811234e697d3554635/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "I AM 2",
+        "sub": "MACAN",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg",
+        "source": "itunes",
+        "sourceId": "6847547122",
+        "release": "2026-12-18",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 24,
+        "meta": {
+          "artists": [
+            "MACAN"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "I AM 2",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/d0/f5/19d0f5b2-18c5-a134-720b-1c9f4da9f4fd/0.jpg/600x600bb.jpg"
+        }
+      },
+      {
+        "name": "CRISIS MANAGEMENT",
+        "sub": "королевский XVII",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/6079fde39c244c01408ff3455880ef54/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "1104436682",
+        "release": "2026-09-25",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 10,
+        "meta": {
+          "artists": [
+            "королевский XVII"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "CRISIS MANAGEMENT",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/6079fde39c244c01408ff3455880ef54/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Красивое Зло",
+        "sub": "Villian",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "1036901912",
+        "release": "2026-07-24",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 7,
+        "meta": {
+          "artists": [
+            "Villian"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Красивое Зло",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "ЕДИНСТВЕННЫЙ РЭПЕР",
+        "sub": "Слава КПСС",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/63/04/6963044f-bd34-8580-aabd-c5aba47dc22a/cover.jpg/600x600bb.jpg",
+        "source": "itunes",
+        "sourceId": "6791961339",
+        "release": "2026-07-31",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 12,
+        "meta": {
+          "artists": [
+            "Слава КПСС"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "ЕДИНСТВЕННЫЙ РЭПЕР",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/63/04/6963044f-bd34-8580-aabd-c5aba47dc22a/cover.jpg/600x600bb.jpg"
+        }
+      }
+    ],
+    "track": [
+      {
+        "name": "агентство насилия™",
+        "sub": "gotlibgotlibgotlib",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/582c6354447af531d0967a1b51d0b96d/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "3918236061",
+        "release": "2026-03-06",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "gotlibgotlibgotlib"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "агентство насилия™",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/582c6354447af531d0967a1b51d0b96d/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "что тебя гложет",
+        "sub": "k0vertessence",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "3885676551",
+        "release": "2026-03-20",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "k0vertessence"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "что тебя гложет",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "ДИНАСТИЯ",
+        "sub": "Villian",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4174083162",
+        "release": "2026-07-24",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "Villian"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Красивое Зло",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "ЗНАК",
+        "sub": "Toxi$",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/4cd95a65c2525bd01c905199bbef851a/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4173327792",
+        "release": "2026-07-24",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "Toxi$"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "ЗНАК",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/4cd95a65c2525bd01c905199bbef851a/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "летник",
+        "sub": "тёмный принц",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/2f15850c5fb353e0911866db42aa877b/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4130466231",
+        "release": "2026-07-03",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "тёмный принц"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "летник",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/2f15850c5fb353e0911866db42aa877b/1000x1000-000000-80-0-0.jpg"
+        }
+      }
+    ],
+    "favorite": [
+      {
+        "name": "web 2.0",
+        "sub": "тёмный принц",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/44d9b0ca12109eb52e88be613997e9f0/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "3402100851",
+        "release": "2025-06-13",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "тёмный принц"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "мрачные треды",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/44d9b0ca12109eb52e88be613997e9f0/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Одаривает (Prod. by Heronwater)",
+        "sub": "Heronwater",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/3249912ce301d39ad6e043485d670504/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "2047347037",
+        "release": "2022-12-02",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "Heronwater"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "NO COMMERCIAL LYRICS",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/3249912ce301d39ad6e043485d670504/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Звезда упала",
+        "sub": "Sqwore",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/03bf7cbb34c614e849f0eb343ec97aa4/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "2222566537",
+        "release": "2021-11-26",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "Sqwore"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Eve",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/03bf7cbb34c614e849f0eb343ec97aa4/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "cachalot",
+        "sub": "ONDA ANDAR",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/3da00c3da3bd1e815579e3474115208b/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "3354502651",
+        "release": "2025-05-07",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "ONDA ANDAR"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "cachalot",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/3da00c3da3bd1e815579e3474115208b/1000x1000-000000-80-0-0.jpg"
+        }
+      }
+    ],
+    "favorite_album": [
+      {
+        "name": "мрачные треды",
+        "sub": "тёмный принц",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/44d9b0ca12109eb52e88be613997e9f0/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "768377741",
+        "release": "2025-06-13",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 8,
+        "meta": {
+          "artists": [
+            "тёмный принц"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "мрачные треды",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/44d9b0ca12109eb52e88be613997e9f0/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "NO COMMERCIAL LYRICS",
+        "sub": "Heronwater",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/3249912ce301d39ad6e043485d670504/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "382729887",
+        "release": "2022-12-02",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 9,
+        "meta": {
+          "artists": [
+            "Heronwater"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "NO COMMERCIAL LYRICS",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/3249912ce301d39ad6e043485d670504/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "BOLSHIE KURTKI",
+        "sub": "SALUKI",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/135ad2d2e2ac776ca3f8bdba99605ea1/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "1067152591",
+        "release": "2024-11-15",
+        "kind": "album",
+        "albumType": "album",
+        "trackCount": 18,
+        "meta": {
+          "artists": [
+            "SALUKI"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "BOLSHIE KURTKI",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/135ad2d2e2ac776ca3f8bdba99605ea1/1000x1000-000000-80-0-0.jpg"
+        }
+      }
+    ],
+    "producer": [
+      {
+        "name": "kenichi555",
+        "sub": "RU",
+        "source": "itunes",
+        "sourceId": "kenichi555",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "kenichi555"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": ""
+        }
+      },
+      {
+        "name": "rayx",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/0f35b0310d6160e722632d62d111962a/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4896419",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "rayx"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/0f35b0310d6160e722632d62d111962a/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "greyrock",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/36077c3b6c1bee1025923b55ef3bfe0b/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "76597022",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "greyrock"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/36077c3b6c1bee1025923b55ef3bfe0b/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "zombiqe",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/0a863f0727370f9c2e6672096949f597/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "278486771",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "zombiqe"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/0a863f0727370f9c2e6672096949f597/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "k0vertessence",
+        "sub": "Хип-хоп",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "252571342",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "k0vertessence"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg"
+        }
+      }
+    ],
+    "breakout": [
+      {
+        "name": "cardinparis",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/cbbe5869141d06371dd2823acdca220b/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "108304322",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "cardinparis"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/cbbe5869141d06371dd2823acdca220b/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "TOLY SUMMER",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/f74df4ec1b78a0996a0986ec9afb25fd/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "363866772",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "TOLY SUMMER"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/f74df4ec1b78a0996a0986ec9afb25fd/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Gazan",
+        "sub": "Поп",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/5bc10e8efee4143e61b83f6f454ed6c0/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "127555542",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "Gazan"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/5bc10e8efee4143e61b83f6f454ed6c0/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Onda Andar",
+        "sub": "Хип-хоп",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "285630331",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "Onda Andar"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "k0vertessence",
+        "sub": "Хип-хоп",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "252571342",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "k0vertessence"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg"
+        }
+      }
+    ],
+    "hype": [
+      {
+        "name": "Ты не бойся ночи",
+        "sub": "ENZRO",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/cc/d6/cbccd600-646a-6b6e-8c20-c2b0c7a03c94/0.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6767217103",
+        "release": "2026-04-15",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "ENZRO"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/cc/d6/cbccd600-646a-6b6e-8c20-c2b0c7a03c94/0.jpg/600x600bb.png",
+          "url": ""
+        }
+      },
+      {
+        "name": "Я ТЕБЯ МОГНУ",
+        "sub": "ЦУЕФА",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/64bac7df369b6e25785d4b2e7384e62d/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4174100132",
+        "release": "2026-07-24",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "ЦУЕФА"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Я ТЕБЯ МОГНУ",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/64bac7df369b6e25785d4b2e7384e62d/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "ЭКСПОНАТ",
+        "sub": "MIA BOYKA",
+        "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/22/c2/ae22c281-b7ea-a5d8-5c44-4e034f143faf/0.jpg/600x600bb.png",
+        "source": "itunes",
+        "sourceId": "6768974712",
+        "release": "2026-05-15",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "MIA BOYKA"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/22/c2/ae22c281-b7ea-a5d8-5c44-4e034f143faf/0.jpg/600x600bb.png",
+          "url": ""
+        }
+      }
+    ],
+    "streamer": [
+      {
+        "name": "прости я не знаю",
+        "sub": "Серега Пират",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/acad39b11546ff090e24808e7bb49966/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4114821921",
+        "release": "2026-06-26",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "Серега Пират"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Вот мой альбом, сори",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/acad39b11546ff090e24808e7bb49966/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Сапоги",
+        "sub": "rejiboi",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/6acd4f261c8d5cf43a933e58ffecd79b/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "3809225252",
+        "release": "2026-01-30",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "rejiboi"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Сапоги",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/6acd4f261c8d5cf43a933e58ffecd79b/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "ятялю",
+        "sub": "rejiboi",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/0696ac5d9291de7c9f7d57a2adaa29e2/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4002637601",
+        "release": "2026-05-08",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "rejiboi"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "ятялю",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/0696ac5d9291de7c9f7d57a2adaa29e2/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "ТУСА МЕДУЗА",
+        "sub": "5opka",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/54f1af0f2982753c587a741c9807fdb8/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "4279596452",
+        "release": "2026-09-11",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "5opka"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Magnum",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/54f1af0f2982753c587a741c9807fdb8/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Кондиции (Слэй Кинг)",
+        "sub": "Влад Раговский · 2026",
+        "photo": "https://cdn-images.dzcdn.net/images/cover/5dcc1eb90428825b4051947731c95036/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "3897787681",
+        "release": "2026-03-13",
+        "kind": "track",
+        "meta": {
+          "artists": [
+            "Влад Раговский"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "Кондиции (Слэй Кинг)",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/5dcc1eb90428825b4051947731c95036/1000x1000-000000-80-0-0.jpg",
+          "released": "2026-03-13"
+        }
+      }
+    ],
+    "underground": [
+      {
+        "name": "Tewiq",
+        "sub": "Хип-хоп",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/174190c3cdc897368a8fa6eaede24cc2/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "174528717",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "Tewiq"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/174190c3cdc897368a8fa6eaede24cc2/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Dexey!",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/69834b25ca2c2606ab63501b44143b88/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "234407431",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "Dexey!"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/69834b25ca2c2606ab63501b44143b88/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "zombiqe",
+        "sub": "RU",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/0a863f0727370f9c2e6672096949f597/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "278486771",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "zombiqe"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/0a863f0727370f9c2e6672096949f597/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "Onda Andar",
+        "sub": "Хип-хоп",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "285630331",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "Onda Andar"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/c4711c931c4852f1587df7fb3ee62427/1000x1000-000000-80-0-0.jpg"
+        }
+      },
+      {
+        "name": "k0vertessence",
+        "sub": "Хип-хоп",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg",
+        "source": "deezer",
+        "sourceId": "252571342",
+        "kind": "artist",
+        "meta": {
+          "artists": [
+            "k0vertessence"
+          ],
+          "features": [],
+          "producers": [],
+          "album": "",
+          "cover": "https://cdn-images.dzcdn.net/images/artist/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg"
+        }
+      }
+    ]
+  },
+  "dropped": {
+    "favorite": 1,
+    "favorite_album": 2,
+    "hype": 1
+  }
+}

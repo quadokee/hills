@@ -67,18 +67,17 @@
   <div class="deck-top">
     <div class="deck-tabs" role="tablist" aria-label="Номинации">
       <button class="deck-tab is-active" type="button" role="tab" data-nom="album">Альбом года</button>
-      <button class="deck-tab" type="button" role="tab" data-nom="favorite">Любимый трек</button>
       <button class="deck-tab" type="button" role="tab" data-nom="track">Трек года</button>
-      <button class="deck-tab" type="button" role="tab" data-nom="beat">Бит года</button>
+      <button class="deck-tab" type="button" role="tab" data-nom="favorite">Любимый трек</button>
+      <button class="deck-tab" type="button" role="tab" data-nom="favorite_album">Любимый альбом</button>
       <button class="deck-tab" type="button" role="tab" data-nom="producer">Продюсер года</button>
       <button class="deck-tab" type="button" role="tab" data-nom="breakout">Прорыв года</button>
       <button class="deck-tab" type="button" role="tab" data-nom="hype">Хайп</button>
       <button class="deck-tab" type="button" role="tab" data-nom="streamer">Стримерский трек года</button>
       <button class="deck-tab" type="button" role="tab" data-nom="underground">Андеграунд-артист года</button>
-      <button class="deck-tab" type="button" role="tab" data-nom="oldschool">Старая школа</button>
     </div>
     <div class="deck-top-right">
-      <div class="deck-count" aria-hidden="true"><span id="deckIndex">01</span><span class="deck-sep">/</span><span>10</span></div>
+      <div class="deck-count" aria-hidden="true"><span id="deckIndex">01</span><span class="deck-sep">/</span><span>09</span></div>
     </div>
   </div>
 
@@ -92,7 +91,7 @@
           <div class="slide-head">
             <div class="slide-head-text">
               <h1 class="slide-title">Альбом года</h1>
-              <p class="slide-desc">Главная номинация сезона. Цельная работа от первой до последней минуты.</p>
+              <p class="slide-desc">Главная номинация сезона. Альбомы 2026 года от 6 треков.</p>
             </div>
             <button class="propose-btn slide-add" type="button" data-act="add" data-nom="album">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -108,31 +107,11 @@
           </div>
         </section>
 
-        <section class="slide" data-nom="favorite" style="--nom: var(--ivory)">
-          <div class="slide-head">
-            <div class="slide-head-text">
-              <h1 class="slide-title">Любимый трек</h1>
-              <p class="slide-desc">Трек вне времени — любой год, любой артист.</p>
-            </div>
-            <button class="propose-btn slide-add" type="button" data-act="add" data-nom="favorite">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Предложить</span>
-            </button>
-          </div>
-          <div class="slide-row" data-row="favorite"></div>
-          <div class="slide-actions">
-            <div class="deck-vote">
-              <span class="vote-status" data-act="status" data-nom="favorite"></span>
-              <button class="btn btn-primary" type="button" data-act="vote" data-nom="favorite" disabled>Номинировать</button>
-            </div>
-          </div>
-        </section>
-
         <section class="slide" data-nom="track" style="--nom: var(--amber)">
           <div class="slide-head">
             <div class="slide-head-text">
               <h1 class="slide-title">Трек года</h1>
-              <p class="slide-desc">Один трек 2026 года, который заходит сильнее всего.</p>
+              <p class="slide-desc">Треки 2026 года, которые заходят сильнее всего.</p>
             </div>
             <button class="propose-btn slide-add" type="button" data-act="add" data-nom="track">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -148,31 +127,51 @@
           </div>
         </section>
 
-        <section class="slide" data-nom="beat" style="--nom: var(--sage)">
+        <section class="slide" data-nom="favorite" style="--nom: var(--ivory)">
           <div class="slide-head">
             <div class="slide-head-text">
-              <h1 class="slide-title">Бит года</h1>
-              <p class="slide-desc">Инструментальная основа 2026 года, которая задаёт настроение.</p>
+              <h1 class="slide-title">Любимый трек</h1>
+              <p class="slide-desc">На повторе: любимые треки за всё время, кроме 2026 года.</p>
             </div>
-            <button class="propose-btn slide-add" type="button" data-act="add" data-nom="beat">
+            <button class="propose-btn slide-add" type="button" data-act="add" data-nom="favorite">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <span>Предложить</span>
             </button>
           </div>
-          <div class="slide-row" data-row="beat"></div>
+          <div class="slide-row" data-row="favorite"></div>
           <div class="slide-actions">
             <div class="deck-vote">
-              <span class="vote-status" data-act="status" data-nom="beat"></span>
-              <button class="btn btn-primary" type="button" data-act="vote" data-nom="beat" disabled>Номинировать</button>
+              <span class="vote-status" data-act="status" data-nom="favorite"></span>
+              <button class="btn btn-primary" type="button" data-act="vote" data-nom="favorite" disabled>Номинировать</button>
             </div>
           </div>
         </section>
 
-        <section class="slide" data-nom="producer" style="--nom: var(--bone)">
+        <section class="slide" data-nom="favorite_album" style="--nom: var(--bone)">
+          <div class="slide-head">
+            <div class="slide-head-text">
+              <h1 class="slide-title">Любимый альбом</h1>
+              <p class="slide-desc">На повторе: любимые альбомы за всё время, кроме 2026 года.</p>
+            </div>
+            <button class="propose-btn slide-add" type="button" data-act="add" data-nom="favorite_album">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Предложить</span>
+            </button>
+          </div>
+          <div class="slide-row" data-row="favorite_album"></div>
+          <div class="slide-actions">
+            <div class="deck-vote">
+              <span class="vote-status" data-act="status" data-nom="favorite_album"></span>
+              <button class="btn btn-primary" type="button" data-act="vote" data-nom="favorite_album" disabled>Номинировать</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" data-nom="producer" style="--nom: var(--clay)">
           <div class="slide-head">
             <div class="slide-head-text">
               <h1 class="slide-title">Продюсер года</h1>
-              <p class="slide-desc">Автор звука сезона и самых узнаваемых работ года.</p>
+              <p class="slide-desc">Продюсеры и авторы звука сезона.</p>
             </div>
             <button class="propose-btn slide-add" type="button" data-act="add" data-nom="producer">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -188,11 +187,11 @@
           </div>
         </section>
 
-        <section class="slide" data-nom="breakout" style="--nom: var(--clay)">
+        <section class="slide" data-nom="breakout" style="--nom: var(--gold)">
           <div class="slide-head">
             <div class="slide-head-text">
               <h1 class="slide-title">Прорыв года</h1>
-              <p class="slide-desc">Новые имена, которые ворвались в 2026 году.</p>
+              <p class="slide-desc">Новые имена, ворвавшиеся в 2026 году.</p>
             </div>
             <button class="propose-btn slide-add" type="button" data-act="add" data-nom="breakout">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -208,7 +207,7 @@
           </div>
         </section>
 
-        <section class="slide" data-nom="hype" style="--nom: var(--gold)">
+        <section class="slide" data-nom="hype" style="--nom: var(--berry)">
           <div class="slide-head">
             <div class="slide-head-text">
               <h1 class="slide-title">Хайп</h1>
@@ -228,11 +227,11 @@
           </div>
         </section>
 
-        <section class="slide" data-nom="streamer" style="--nom: var(--berry)">
+        <section class="slide" data-nom="streamer" style="--nom: var(--sage)">
           <div class="slide-head">
             <div class="slide-head-text">
               <h1 class="slide-title">Стримерский трек года</h1>
-              <p class="slide-desc">Треки стримеров 2026 года — названия песен.</p>
+              <p class="slide-desc">Треки стримеров 2026 года.</p>
             </div>
             <button class="propose-btn slide-add" type="button" data-act="add" data-nom="streamer">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -248,7 +247,7 @@
           </div>
         </section>
 
-        <section class="slide" data-nom="underground" style="--nom: var(--olive)">
+        <section class="slide" data-nom="underground" style="--nom: var(--copper)">
           <div class="slide-head">
             <div class="slide-head-text">
               <h1 class="slide-title">Андеграунд-артист года</h1>
@@ -264,26 +263,6 @@
             <div class="deck-vote">
               <span class="vote-status" data-act="status" data-nom="underground"></span>
               <button class="btn btn-primary" type="button" data-act="vote" data-nom="underground" disabled>Номинировать</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="slide" data-nom="oldschool" style="--nom: var(--copper)">
-          <div class="slide-head">
-            <div class="slide-head-text">
-              <h1 class="slide-title">Старая школа</h1>
-              <p class="slide-desc">Олдскул русского рэпа: андеграунд, SoundCloud-движ, классика.</p>
-            </div>
-            <button class="propose-btn slide-add" type="button" data-act="add" data-nom="oldschool">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Предложить</span>
-            </button>
-          </div>
-          <div class="slide-row" data-row="oldschool"></div>
-          <div class="slide-actions">
-            <div class="deck-vote">
-              <span class="vote-status" data-act="status" data-nom="oldschool"></span>
-              <button class="btn btn-primary" type="button" data-act="vote" data-nom="oldschool" disabled>Номинировать</button>
             </div>
           </div>
         </section>

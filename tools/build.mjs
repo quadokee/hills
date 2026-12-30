@@ -19,9 +19,10 @@ const files = [
 const dirs = ["assets", "data"];
 const scripts = ["app.js", "vote.js", "captcha.js", "config.js"];
 const jsons = ["data/nominees.json", "data/artists.json"];
-const nomOrder = ["album", "favorite", "track", "beat", "producer", "breakout", "hype", "streamer", "underground", "oldschool"];
+const nomOrder = ["album", "track", "favorite", "favorite_album", "producer", "breakout", "hype", "streamer", "underground"];
 const maxPerNom = 5;
 const releaseNoms = new Set(["album", "track", "hype", "streamer"]);
+const otherYearNoms = new Set(["favorite", "favorite_album"]);
 const badTitle = /\b(single|remix|remix pack|sped up|slowed|instrumental|acapella|live|demo)\b/i;
 const dateRe = /^(\d{4})-(\d{2})-(\d{2})/;
 
@@ -43,6 +44,12 @@ const isStrict2026Release = (item) => {
   return Boolean(parsed && parsed.year === 2026);
 };
 
+const isOtherYearRelease = (item) => {
+  const raw = item.release || item.releaseDate || item.release_date;
+  const parsed = parseIsoDate(raw);
+  return Boolean(parsed && parsed.year !== 2026);
+};
+
 const isJunkTitle = (title) => badTitle.test(title || "");
 
 const passesNomination = (nom, item) => {
@@ -52,6 +59,11 @@ const passesNomination = (nom, item) => {
     if (typeof item.trackCount === "number" && item.trackCount < 6) return false;
     return isStrict2026Release(item);
   }
+  if (nom === "favorite_album") {
+    if ((item.albumType || item.collectionType || "album").toLowerCase() !== "album") return false;
+    return isOtherYearRelease(item);
+  }
+  if (nom === "favorite") return isOtherYearRelease(item);
   if (releaseNoms.has(nom)) return isStrict2026Release(item);
   return true;
 };
@@ -88,6 +100,34 @@ const parseArtists = () => {
 };
 
 const buildFeatured = () => {
+  const lineupPath = join(root, "data/lineup.json");
+  if (existsSync(lineupPath)) {
+    const data = JSON.parse(readFileSync(lineupPath, "utf8"));
+    const source = data.lineups || {};
+    const out = { lineups: {}, dropped: 0 };
+    for (const key of nomOrder) {
+      const entries = (source[key] || []).map((item) => ({
+        name: item.name,
+        sub: item.sub || "",
+        photo: item.photo || "",
+        source: item.source || "itunes",
+        sourceId: item.sourceId || item.name,
+        release: item.release || "",
+        kind: item.kind || "",
+        albumType: item.albumType || "",
+        collectionType: item.collectionType || item.albumType || "",
+        trackCount: item.trackCount,
+      })).filter((entry) => {
+        if (passesNomination(key, entry)) return true;
+        out.dropped += 1;
+        return false;
+      }).slice(0, maxPerNom);
+      out.lineups[key] = entries;
+    }
+    if (out.dropped) console.log(`lineup.json: dropped ${out.dropped} invalid entries`);
+    writeFileSync(join(root, "data/featured.json"), JSON.stringify({ lineups: out.lineups }, null, 2));
+    return;
+  }
   const parsed = parseArtists();
   if (!parsed) return;
   const nominees = JSON.parse(readFileSync(join(root, "data/nominees.json"), "utf8"));

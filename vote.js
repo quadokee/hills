@@ -1171,4 +1171,26 @@ if (deck) {
     order.forEach(renderRow);
     goTo(startIndex >= 0 ? startIndex : 0, false);
   });
+
+  const voteNotice = document.getElementById("voteNotice");
+  if (voteNotice) {
+    const closeNotice = () => {
+      voteNotice.classList.remove("is-open");
+      setTimeout(() => {
+        voteNotice.hidden = true;
+      }, 260);
+    };
+    const noticeOk = document.getElementById("noticeOk");
+    if (noticeOk) noticeOk.addEventListener("click", closeNotice);
+    voteNotice.querySelectorAll("[data-notice-close]").forEach((el) => el.addEventListener("click", closeNotice));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !voteNotice.hidden) closeNotice();
+    });
+    if (new URLSearchParams(location.search).get("notice") === "1") {
+      setTimeout(() => {
+        voteNotice.hidden = false;
+        requestAnimationFrame(() => voteNotice.classList.add("is-open"));
+      }, 450);
+    }
+  }
 }

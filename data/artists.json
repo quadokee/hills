@@ -1,0 +1,290 @@
+[
+  {
+    "name": "Скриптонит",
+    "apple_name": "Скриптонит",
+    "role": "artist",
+    "country": "KZ",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/3d/48/13/3d4813da-8601-6a6e-067c-0f398ed30c79/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Oxxxymiron",
+    "apple_name": "Oxxxymiron",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5d/c1/fd/5dc1fdc5-e3ae-56db-95b3-7a92fd438036/0.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Хаски",
+    "apple_name": "Хаски",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/83/d9/8483d99f-0148-ca3a-af0c-2e846b543b1d/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Слава КПСС",
+    "apple_name": "Слава КПСС",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/72/d9/8d/72d98d05-e184-4e05-4377-3f5c2bc3e636/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Big Baby Tape",
+    "apple_name": "Big Baby Tape",
+    "role": "artist",
+    "country": "RU",
+    "genre": "trap",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/25/1e/61/251e61e2-07e5-18ea-c571-8ba767dade30/190296893414.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Kizaru",
+    "apple_name": "kizaru",
+    "role": "artist",
+    "country": "RU",
+    "genre": "trap",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/1a/99/f01a9927-9502-fe88-affe-111f25acafee/859717046340_cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Pharaoh",
+    "apple_name": "PHARAOH",
+    "role": "artist",
+    "country": "RU",
+    "genre": "cloud rap",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/a1/77/54a1776c-200a-5401-54d0-c264a51508ee/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "ЛСП",
+    "apple_name": "ЛСП",
+    "role": "artist",
+    "country": "BY",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/84/08/d1/8408d145-65f1-e006-3e49-9f9e91fac048/192562988398.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "FACE",
+    "apple_name": "FACE",
+    "role": "artist",
+    "country": "RU",
+    "genre": "trap",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a1/fe/2d/a1fe2d49-a656-8613-5fb1-febf5bf2fda9/0.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Boulevard Depo",
+    "apple_name": "Boulevard Depo",
+    "role": "artist",
+    "country": "RU",
+    "genre": "cloud rap",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/59/79/1d/59791d50-8296-942c-49eb-a34ab2cac91d/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Платина",
+    "apple_name": "Платина",
+    "role": "artist",
+    "country": "RU",
+    "genre": "trap",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/f4/48/45f448ce-28d9-bc09-13ba-39837a064439/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Молчат Дома",
+    "apple_name": "Molchat Doma",
+    "role": "artist",
+    "country": "BY",
+    "genre": "post-punk",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/70/46/b4/7046b4a9-14aa-af8f-e273-07b4d45a0c0a/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "IC3PEAK",
+    "apple_name": "IC3PEAK",
+    "role": "artist",
+    "country": "RU",
+    "genre": "experimental",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/8b/ab/01/8bab0160-4a8a-2619-0d17-739796e8b3e4/5057728771335_cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Shortparis",
+    "apple_name": "Shortparis",
+    "role": "artist",
+    "country": "RU",
+    "genre": "post-punk",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/02/95/92/0295923e-19b5-cd0e-06e8-4b59d628c011/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Пошлая Молли",
+    "apple_name": "Пошлая Молли",
+    "role": "artist",
+    "country": "UA",
+    "genre": "pop-punk",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1b/b5/9f/1bb59fd7-5af7-72f8-b5c7-e8a8c42234e2/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "GONE.Fludd",
+    "apple_name": "GONE.Fludd",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/75/33/4b/75334b95-1570-6264-c554-7247a29ed432/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "MiyaGi",
+    "apple_name": "Miyagi",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9b/37/60/9b376015-8cb4-1b40-a085-9787ba37b192/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Эндшпиль",
+    "apple_name": "Эндшпиль",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/e8/b0/71e8b0b6-ac92-bdb6-33c9-16d6a95a0b34/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Баста",
+    "apple_name": "Basta",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music18/v4/0e/e3/ed/0ee3eda2-dc16-8420-13ff-d37e35d27630/BASTA-5_part1_iTunes.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Zivert",
+    "apple_name": "Zivert",
+    "role": "artist",
+    "country": "RU",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2d/c8/db/2dc8db5a-efb6-92be-4f7d-e59020d2fb53/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "ANNA ASTI",
+    "apple_name": "ANNA ASTI",
+    "role": "artist",
+    "country": "RU",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/1a/6a/3a/1a6a3a53-f4ba-ae02-91b7-f45422064460/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "INSTASAMKA",
+    "apple_name": "INSTASAMKA",
+    "role": "artist",
+    "country": "RU",
+    "genre": "pop-rap",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cc/42/e4/cc42e4b2-783f-50e5-f4a7-e876d020c5b3/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Элджей",
+    "apple_name": "Элджей",
+    "role": "artist",
+    "country": "RU",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/36/77/bb/3677bb54-1b30-a988-bcaf-b0010afee540/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "NILETTO",
+    "apple_name": "NILETTO",
+    "role": "artist",
+    "country": "RU",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/99/94/97/9994978d-93cd-b1d6-5676-a1cb7186ea8b/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Xcho",
+    "apple_name": "Xcho",
+    "role": "artist",
+    "country": "RU",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e5/27/d9/e527d943-5001-c6aa-d594-a5e6b79a9737/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "The Limba",
+    "apple_name": "The Limba",
+    "role": "artist",
+    "country": "KZ",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/38/5c/73/385c732e-2a54-7c35-5308-a143c3480d98/190296444982.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "alyona alyona",
+    "apple_name": "alyona alyona",
+    "role": "artist",
+    "country": "UA",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5b/a0/b0/5ba0b0f5-63e2-e9b2-b493-e1b5af2aee3f/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Kalush",
+    "apple_name": "KALUSH",
+    "role": "artist",
+    "country": "UA",
+    "genre": "hip-hop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bd/a8/55/bda85504-ffed-3744-493a-e352c5989a80/886449448104.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Jerry Heil",
+    "apple_name": "Jerry Heil",
+    "role": "artist",
+    "country": "UA",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/4f/cd/624fcd75-a7e3-3dcd-86e7-eedb3d0b0a8b/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Wellboy",
+    "apple_name": "Wellboy",
+    "role": "artist",
+    "country": "UA",
+    "genre": "pop",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b8/9c/b0/b89cb0df-1ca6-f08d-7693-cf2f01783dd2/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Слава Марлоу",
+    "apple_name": "SLAVA MARLOW",
+    "role": "producer",
+    "country": "RU",
+    "genre": "production",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/3c/7b/b2/3c7bb28c-fd30-12ac-ea5d-7d053e7d6256/3616553083826.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Sqweezey",
+    "apple_name": "Sqweezey",
+    "role": "producer",
+    "country": "RU",
+    "genre": "production",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/36/04/b0/3604b0b1-8fee-aa73-f91b-8733489fdfae/cover.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Muzza",
+    "apple_name": "Muzza",
+    "role": "producer",
+    "country": "RU",
+    "genre": "production",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/e0/eb/6f/e0eb6f3c-7806-9a1a-e18d-3bb9f2edfe1c/artwork.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Young God",
+    "apple_name": "Young God",
+    "role": "producer",
+    "country": "RU",
+    "genre": "production",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/98/0d/82/980d824d-7927-85f0-2568-769bd1189a29/artwork.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "FrozenGangBeatz",
+    "apple_name": "FrozenGangBeatz",
+    "role": "producer",
+    "country": "RU",
+    "genre": "production",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a6/4b/eb/a64bebbc-b239-4601-2cbf-83f052c856c9/0.jpg/600x600bb.jpg"
+  },
+  {
+    "name": "Aarne",
+    "apple_name": "Aarne",
+    "role": "producer",
+    "country": "RU",
+    "genre": "production",
+    "photo": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c9/9d/88/c99d88c1-8c02-1270-7557-61a097e095b8/cover.jpg/600x600bb.jpg"
+  }
+]

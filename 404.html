@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hills</title>
+<script>
+(function () {
+  var p = location.pathname;
+  if (/\/vote\/?$/.test(p)) {
+    location.replace(p.replace(/\/vote\/?$/, "/vote.html"));
+    return;
+  }
+  var parts = p.split("/").filter(Boolean);
+  var base = parts.length > 1 ? "/" + parts[0] + "/" : "/";
+  location.replace(base);
+})();
+</script>
+</head>
+<body>
+<p><a href="./">Hills</a></p>
+</body>
+</html>

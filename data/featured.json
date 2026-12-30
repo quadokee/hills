@@ -205,11 +205,11 @@
     ],
     "producer": [
       {
-        "name": "kenichi555",
-        "sub": "RU",
-        "photo": "",
-        "source": "itunes",
-        "sourceId": "kenichi555",
+        "name": "555kenichi",
+        "sub": "SoundCloud",
+        "photo": "https://i1.sndcdn.com/avatars-EOGq1Mr0kqROattV-q96rWg-t500x500.jpg",
+        "source": "soundcloud",
+        "sourceId": "270077932",
         "release": "",
         "kind": "artist",
         "albumType": "",
@@ -217,7 +217,7 @@
       },
       {
         "name": "rayx",
-        "sub": "RU",
+        "sub": "Латиноамериканская урбанистическая музыка",
         "photo": "https://cdn-images.dzcdn.net/images/artist/0f35b0310d6160e722632d62d111962a/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
         "sourceId": "4896419",
@@ -228,7 +228,7 @@
       },
       {
         "name": "greyrock",
-        "sub": "RU",
+        "sub": "Хип-хоп",
         "photo": "https://cdn-images.dzcdn.net/images/artist/36077c3b6c1bee1025923b55ef3bfe0b/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
         "sourceId": "76597022",
@@ -239,7 +239,7 @@
       },
       {
         "name": "zombiqe",
-        "sub": "RU",
+        "sub": "Хип-хоп",
         "photo": "https://cdn-images.dzcdn.net/images/artist/0a863f0727370f9c2e6672096949f597/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
         "sourceId": "278486771",
@@ -249,11 +249,11 @@
         "collectionType": ""
       },
       {
-        "name": "k0vertessence",
+        "name": "akkiru1",
         "sub": "Хип-хоп",
-        "photo": "https://cdn-images.dzcdn.net/images/artist/78afccb335001573aa773038e97eb55a/1000x1000-000000-80-0-0.jpg",
+        "photo": "https://cdn-images.dzcdn.net/images/artist/6de02d135122ee52b876d9149e1261db/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
-        "sourceId": "252571342",
+        "sourceId": "177897337",
         "release": "",
         "kind": "artist",
         "albumType": "",
@@ -263,7 +263,7 @@
     "breakout": [
       {
         "name": "cardinparis",
-        "sub": "RU",
+        "sub": "Хип-хоп",
         "photo": "https://cdn-images.dzcdn.net/images/artist/cbbe5869141d06371dd2823acdca220b/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
         "sourceId": "108304322",
@@ -423,7 +423,7 @@
       },
       {
         "name": "Dexey!",
-        "sub": "RU",
+        "sub": "Хип-хоп",
         "photo": "https://cdn-images.dzcdn.net/images/artist/69834b25ca2c2606ab63501b44143b88/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
         "sourceId": "234407431",
@@ -434,7 +434,7 @@
       },
       {
         "name": "zombiqe",
-        "sub": "RU",
+        "sub": "Хип-хоп",
         "photo": "https://cdn-images.dzcdn.net/images/artist/0a863f0727370f9c2e6672096949f597/1000x1000-000000-80-0-0.jpg",
         "source": "deezer",
         "sourceId": "278486771",

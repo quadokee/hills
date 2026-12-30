@@ -254,17 +254,36 @@ def resolve_release(nom, line):
     return resolve_album(nom, line)
 
 
+def soundcloud_profile(name):
+    slug = re.sub(r"\s+", "", name.lower())
+    if not re.match(r"^[a-z0-9_.-]+$", slug):
+        return None
+    url = "https://soundcloud.com/oembed?" + urllib.parse.urlencode({"format": "json", "url": f"https://soundcloud.com/{slug}"})
+    try:
+        data = get_json(url, timeout=12)
+    except Exception:
+        return None
+    thumb = data.get("thumbnail_url") or ""
+    if "fb_placeholder" in thumb:
+        thumb = ""
+    if not data.get("title") and not thumb:
+        return None
+    return {"slug": slug, "photo": thumb, "title": data.get("title") or slug}
+
+
 def resolve_artist(line):
     name = line.split(" - ")[0].strip()
     dz = deezer_album(name)
     it = itunes_artist(name)
-    photo = (dz and dz.get("photo")) or (it and it.get("photo")) or ""
+    sc = soundcloud_profile(name)
+    photo = (dz and dz.get("photo")) or (it and it.get("photo")) or (sc and sc.get("photo")) or ""
+    source = "deezer" if (dz and dz.get("photo")) else "itunes" if (it and it.get("photo")) else "soundcloud" if sc else "deezer"
     return {
         "name": name,
-        "sub": (it and it.get("genre")) or "RU",
+        "sub": "SoundCloud" if source == "soundcloud" else ((it and it.get("genre")) or "RU"),
         "photo": photo,
-        "source": "deezer" if dz else "itunes",
-        "sourceId": str((dz and dz.get("id")) or (it and it.get("id")) or name),
+        "source": source,
+        "sourceId": str((dz and dz.get("id")) or (it and it.get("id")) or (sc and sc.get("slug")) or name),
         "kind": "artist",
         "meta": {"artists": [name], "features": [], "producers": [], "album": "", "cover": photo},
     }

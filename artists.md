@@ -18,11 +18,11 @@
 - тёмный принц & madk1d – летник
 
 ## producer — Продюсер года
-- kenichi555
+- 555kenichi
 - rayx
 - greyrock
 - zombiqe
-- k0vertessence
+- akkiru1
 
 ## breakout — Прорыв года
 - cardinparis

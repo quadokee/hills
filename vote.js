@@ -735,6 +735,107 @@ if (deck) {
     return verifyArtist(username || "");
   };
 
+  let scApiLoader = null;
+  const loadScApi = () =>
+    new Promise((resolve) => {
+      if (window.SC && window.SC.Widget) return resolve(true);
+      if (scApiLoader) return scApiLoader.then(resolve);
+      scApiLoader = new Promise((done) => {
+        const script = document.createElement("script");
+        script.src = "https://w.soundcloud.com/player/api.js";
+        script.async = true;
+        script.onload = () => done(Boolean(window.SC && window.SC.Widget));
+        script.onerror = () => done(false);
+        document.head.append(script);
+        setTimeout(() => done(Boolean(window.SC && window.SC.Widget)), 6000);
+      });
+      scApiLoader.then(resolve);
+    });
+
+  const scSlugFromTerm = (term) => {
+    const raw = term.trim();
+    if (/soundcloud\.com\//i.test(raw)) {
+      const match = raw.match(/soundcloud\.com\/([a-z0-9_.-]+)/i);
+      return match ? match[1].toLowerCase() : "";
+    }
+    if (/^[a-z0-9_.-]+$/i.test(raw)) return raw.toLowerCase();
+    return "";
+  };
+
+  const scWidgetSounds = (slug) =>
+    loadScApi().then(
+      (ok) =>
+        new Promise((resolve) => {
+          if (!ok || !slug) return resolve([]);
+          const frame = document.createElement("iframe");
+          frame.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+          frame.setAttribute("aria-hidden", "true");
+          frame.setAttribute("tabindex", "-1");
+          frame.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(`https://soundcloud.com/${slug}`)}&auto_play=false&show_artwork=false&visual=false`;
+          let done = false;
+          const finish = (list) => {
+            if (done) return;
+            done = true;
+            try {
+              frame.remove();
+            } catch (error) {
+              return;
+            }
+            resolve(list);
+          };
+          const timer = setTimeout(() => finish([]), 8000);
+          const boot = () => {
+            try {
+              const widget = window.SC.Widget(frame);
+              widget.bind(window.SC.Widget.Events.READY, () => {
+                widget.getSounds((sounds) => {
+                  clearTimeout(timer);
+                  finish(Array.isArray(sounds) ? sounds : []);
+                });
+              });
+              widget.bind(window.SC.Widget.Events.ERROR, () => {
+                clearTimeout(timer);
+                finish([]);
+              });
+            } catch (error) {
+              clearTimeout(timer);
+              finish([]);
+            }
+          };
+          frame.onload = boot;
+          setTimeout(boot, 1800);
+          document.body.append(frame);
+        })
+    );
+
+  const scWidgetTracks = (nom, term) => {
+    if (artistNoms.has(nom)) return Promise.resolve([]);
+    const slug = scSlugFromTerm(term);
+    if (!slug) return Promise.resolve([]);
+    return scWidgetSounds(slug).then((sounds) => {
+      const items = sounds
+        .slice(0, 14)
+        .map((sound) => {
+          const user = sound.user || {};
+          const title = sound.title || "";
+          const release = String(sound.release_date || sound.display_date || sound.created_at || "").slice(0, 10);
+          const art = (sound.artwork_url || user.avatar_url || "").replace("-large", "-t500x500");
+          return {
+            name: title,
+            sub: `${user.username || slug} · SoundCloud`,
+            photo: art,
+            source: "soundcloud",
+            sourceId: `${sound.id || title}`,
+            kind: "track",
+            release,
+            meta: { artists: [user.username || slug], features: [], producers: [], album: "", cover: art, url: sound.permalink_url || "" },
+          };
+        })
+        .filter((item) => item.name && passesNom(nom, item));
+      return dedupeItems(nom, items).slice(0, 8);
+    });
+  };
+
   const soundcloudOembed = (nom, term) => {
     if (!artistNoms.has(nom)) return Promise.resolve(null);
     const raw = term.trim();
@@ -764,6 +865,7 @@ if (deck) {
   const searchSoundcloud = (nom, term) => {
     const isArtist = artistNoms.has(nom);
     const oembedPromise = soundcloudOembed(nom, term);
+    const widgetPromise = scWidgetTracks(nom, term);
     const apiBase = cfg.soundcloudProxy
       ? `${cfg.soundcloudProxy}?q=${encodeURIComponent(term)}`
       : cfg.soundcloudClientId
@@ -826,8 +928,10 @@ if (deck) {
           })
           .catch(() => [])
       : Promise.resolve([]);
-    return Promise.all([apiPromise, oembedPromise]).then(([apiItems, oembedItem]) => {
-      return oembedItem ? [oembedItem].concat(apiItems) : apiItems;
+    return Promise.all([apiPromise, oembedPromise, widgetPromise]).then(([apiItems, oembedItem, widgetItems]) => {
+      const head = [];
+      if (oembedItem) head.push(oembedItem);
+      return head.concat(widgetItems || [], apiItems || []);
     });
   };
 

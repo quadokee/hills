@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body class="vote-page">
 <div class="scenery" aria-hidden="true">
@@ -302,8 +302,8 @@
 </div>
 
 <div class="modal" id="voteNotice" hidden>
-  <div class="modal-backdrop" data-notice-close></div>
-  <div class="notice-card" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="modal-backdrop" data-notice-close style="z-index:0"></div>
+  <div class="notice-card" style="position:relative;z-index:2" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
     <h2 id="noticeTitle">Перед голосованием</h2>
     <p class="notice-text">При голосовании — учтите кнопку «Предложить», которая отвечает за добавление номинаций, которых нет на экране!</p>
     <div class="notice-actions">
@@ -312,9 +312,9 @@
   </div>
 </div>
 
-<script src="config.js" defer></script>
-<script src="captcha.js" defer></script>
-<script src="app.js" defer></script>
-<script src="vote.js" defer></script>
+<script src="config.js?v=11" defer></script>
+<script src="captcha.js?v=11" defer></script>
+<script src="app.js?v=11" defer></script>
+<script src="vote.js?v=11" defer></script>
 </body>
 </html>

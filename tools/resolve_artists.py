@@ -4,6 +4,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import os
 from difflib import SequenceMatcher
 
 ROOT = __file__.rsplit("/tools/", 1)[0]
@@ -254,6 +255,32 @@ def resolve_release(nom, line):
     return resolve_album(nom, line)
 
 
+GENIUS_RE = re.compile(r"https://images\.genius\.com/[a-f0-9]+\.[a-z0-9]+")
+genius_cache = {}
+
+
+def genius_avatar(name):
+    if name in genius_cache:
+        return genius_cache[name]
+    url = "https://genius.com/artists/" + urllib.parse.quote(name)
+    proxy = os.environ.get("HILLS_PROXY", "").strip()
+    handlers = [urllib.request.ProxyHandler({"http": proxy, "https": proxy})] if proxy else []
+    opener = urllib.request.build_opener(*handlers)
+    req = urllib.request.Request(url, headers=UA)
+    photo = ""
+    try:
+        html = opener.open(req, timeout=8).read().decode("utf-8", "ignore")
+        if "images.genius.com" in html:
+            found = GENIUS_RE.findall(html)
+            if found:
+                found.sort(key=len)
+                photo = found[-1].split(".60")[0]
+    except Exception:
+        photo = ""
+    genius_cache[name] = photo
+    return photo
+
+
 def soundcloud_profile(name):
     slug = re.sub(r"\s+", "", name.lower())
     if not re.match(r"^[a-z0-9_.-]+$", slug):
@@ -273,14 +300,16 @@ def soundcloud_profile(name):
 
 def resolve_artist(line):
     name = line.split(" - ")[0].strip()
+    gen = genius_avatar(name)
     dz = deezer_album(name)
     it = itunes_artist(name)
     sc = soundcloud_profile(name)
-    photo = (dz and dz.get("photo")) or (it and it.get("photo")) or (sc and sc.get("photo")) or ""
-    source = "deezer" if (dz and dz.get("photo")) else "itunes" if (it and it.get("photo")) else "soundcloud" if sc else "deezer"
+    photo = gen or (dz and dz.get("photo")) or (it and it.get("photo")) or (sc and sc.get("photo")) or ""
+    source = "genius" if gen else "deezer" if (dz and dz.get("photo")) else "itunes" if (it and it.get("photo")) else "soundcloud" if sc else "deezer"
+    label = "Genius" if source == "genius" else "SoundCloud" if source == "soundcloud" else "RU"
     return {
         "name": name,
-        "sub": "SoundCloud" if source == "soundcloud" else ((it and it.get("genre")) or "RU"),
+        "sub": label,
         "photo": photo,
         "source": source,
         "sourceId": str((dz and dz.get("id")) or (it and it.get("id")) or (sc and sc.get("slug")) or name),

@@ -598,7 +598,8 @@ if (deck) {
         const unique = [];
         const seen = new Set();
         rows.forEach((row) => {
-          const nameKey = normKey(wantsAlbum ? row.collectionName : row.trackName);
+          const nameSource = artistNoms.has(nom) ? row.artistName : wantsAlbum ? row.collectionName : row.trackName;
+          const nameKey = normKey(nameSource);
           const artistKey = normKey((row.artistName || "").split(/[&,]/)[0]);
           const key = artistNoms.has(nom) ? nameKey : `${nameKey}|${artistKey}`;
           if (nameKey && !seen.has(key)) {
@@ -940,6 +941,27 @@ if (deck) {
     return `https://open.spotify.com/search/${encodeURIComponent(`${item.name} ${artist}`.trim())}`;
   };
 
+  const geniusIcon = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 9.5a4 4 0 10.2 5.3H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const soundcloudIcon = '<svg viewBox="0 0 24 24" fill="none"><path d="M7 17h9.5a3 3 0 00.4-6 4.5 4.5 0 00-8.6-1.3A3.5 3.5 0 007 17z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const spotifyIcon = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.6c3-.8 6.2-.5 8.8 1M8 12.6c2.4-.6 5-.3 7.1.9M8.6 15.4c1.8-.4 3.8-.2 5.4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+  const externalLink = (nom, item) => {
+    if (artistNoms.has(nom)) {
+      const rawUrl = item.meta && item.meta.url;
+      const href = rawUrl && /genius\.com/.test(rawUrl) ? rawUrl : `https://genius.com/artists/${encodeURIComponent(item.name)}`;
+      return { href, title: "Genius", icon: geniusIcon };
+    }
+    if (item.source === "soundcloud") {
+      const artist = (item.meta && item.meta.artists && item.meta.artists[0]) || "";
+      const href = (item.meta && item.meta.url) || `https://soundcloud.com/search?q=${encodeURIComponent(`${item.name} ${artist}`.trim())}`;
+      return { href, title: "SoundCloud", icon: soundcloudIcon };
+    }
+    if (item.source === "genius" && item.meta && item.meta.url) {
+      return { href: item.meta.url, title: "Genius", icon: geniusIcon };
+    }
+    return { href: spotifyUrl(item), title: "Найти в Spotify", icon: spotifyIcon };
+  };
+
   const renderResults = (nom, results, shown) => {
     addResults.innerHTML = "";
     if (!results.length) {
@@ -969,14 +991,15 @@ if (deck) {
       sub.textContent = item.sub;
       info.append(title, sub);
 
+      const link = externalLink(nom, item);
       const ext = document.createElement("a");
       ext.className = "result-ext";
-      ext.href = spotifyUrl(item);
+      ext.href = link.href;
       ext.target = "_blank";
       ext.rel = "noopener";
-      ext.setAttribute("aria-label", "Найти в Spotify");
-      ext.title = "Найти в Spotify";
-      ext.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.6c3-.8 6.2-.5 8.8 1M8 12.6c2.4-.6 5-.3 7.1.9M8.6 15.4c1.8-.4 3.8-.2 5.4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      ext.setAttribute("aria-label", link.title);
+      ext.title = link.title;
+      ext.innerHTML = link.icon;
       ext.addEventListener("click", (event) => event.stopPropagation());
 
       const add = document.createElement("button");
